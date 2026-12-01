@@ -17,14 +17,14 @@ jobs:
       UPCLOUD_TOKEN: ${{ secrets.UPCLOUD_TOKEN }}
       HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
       - run: go run ./cmd/pricegen fetch all
       - run: go run ./cmd/pricegen build
       - run: go test ./...
-      - uses: peter-evans/create-pull-request@v7
+      - uses: peter-evans/create-pull-request@v8
         with:
           branch: prices/refresh
           commit-message: "prices: monthly refresh"
