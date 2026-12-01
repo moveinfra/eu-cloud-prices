@@ -875,16 +875,16 @@
       "objectStorage": {
         "product": "Simple Object Storage (SOS), Tier 1 (first 512 TiB)",
         "currency": "EUR",
-        "perGBMonth": 0.0201,
+        "perGBMonth": 0.0187,
         "source": "https://www.exoscale.com/pricing/",
-        "note": "Price feed https://portal.exoscale.com/api/pricing/sos: EUR 0.0000275 per GiB-hour x 730. Minimum billable object size 128 KiB. SOS outbound traffic EUR 0.02 per GiB."
+        "note": "Price feed https://portal.exoscale.com/api/pricing/sos: EUR 0.0000275 per GiB-hour x 730 = EUR 0.0201 per GiB-month, EUR 0.0187 per GB-month. Minimum billable object size 128 KiB. SOS outbound traffic EUR 0.02 per GiB. Prices exclude tax."
       },
       "blockStorage": {
         "product": "Block Storage volume",
         "currency": "EUR",
-        "perGBMonth": 0.1022,
+        "perGBMonth": 0.0952,
         "source": "https://www.exoscale.com/pricing/",
-        "note": "Price feed https://portal.exoscale.com/api/pricing/blockstorage: EUR 0.00014 per GiB-hour x 730. Instance local SSD is billed at the same rate."
+        "note": "Price feed https://portal.exoscale.com/api/pricing/blockstorage: EUR 0.00014 per GiB-hour x 730 = EUR 0.1022 per GiB-month, EUR 0.0952 per GB-month (1 GiB = 1.0737 GB). Instance local SSD is billed at the same rate. Prices exclude tax."
       },
       "managedPostgres": {
         "plan": "startup-8 (Startup, 1 node, 4 vCPU, 8 GB, 175 GB storage included)",

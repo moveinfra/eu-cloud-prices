@@ -268,7 +268,7 @@
           "detail": "Premium SSD v2 (Premium LRS provisioned capacity)"
         },
         "exoscale": {
-          "monthly": 102.2,
+          "monthly": 95.2,
           "detail": "Block Storage volume"
         },
         "gcp": {
@@ -306,7 +306,7 @@
           "detail": "Blob Storage, General Block Blob v2, Hot LRS"
         },
         "exoscale": {
-          "monthly": 20.1,
+          "monthly": 18.7,
           "detail": "Simple Object Storage (SOS), Tier 1 (first 512 TiB)"
         },
         "gcp": {
@@ -528,7 +528,7 @@
           "detail": "managed PostgreSQL"
         },
         "exoscale": {
-          "monthly": 701.44,
+          "monthly": 696.54,
           "detail": "managed PostgreSQL"
         },
         "gcp": {
@@ -676,16 +676,16 @@
     },
     "exoscale": {
       "blockStorageGBMonth": {
-        "price": 0.1022,
+        "price": 0.0952,
         "product": "Block Storage volume",
         "source": "https://www.exoscale.com/pricing/",
-        "note": "Price feed https://portal.exoscale.com/api/pricing/blockstorage: EUR 0.00014 per GiB-hour x 730. Instance local SSD is billed at the same rate."
+        "note": "Price feed https://portal.exoscale.com/api/pricing/blockstorage: EUR 0.00014 per GiB-hour x 730 = EUR 0.1022 per GiB-month, EUR 0.0952 per GB-month (1 GiB = 1.0737 GB). Instance local SSD is billed at the same rate. Prices exclude tax."
       },
       "objectStorageGBMonth": {
-        "price": 0.0201,
+        "price": 0.0187,
         "product": "Simple Object Storage (SOS), Tier 1 (first 512 TiB)",
         "source": "https://www.exoscale.com/pricing/",
-        "note": "Price feed https://portal.exoscale.com/api/pricing/sos: EUR 0.0000275 per GiB-hour x 730. Minimum billable object size 128 KiB. SOS outbound traffic EUR 0.02 per GiB."
+        "note": "Price feed https://portal.exoscale.com/api/pricing/sos: EUR 0.0000275 per GiB-hour x 730 = EUR 0.0201 per GiB-month, EUR 0.0187 per GB-month. Minimum billable object size 128 KiB. SOS outbound traffic EUR 0.02 per GiB. Prices exclude tax."
       },
       "loadBalancerMonthly": {
         "price": 25.35,

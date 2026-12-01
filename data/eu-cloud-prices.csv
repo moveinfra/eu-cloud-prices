@@ -38,7 +38,7 @@ block-1tb,"Block storage, 1 TB SSD",upcloud,true,220.00,MaxIOPS
 block-1tb,"Block storage, 1 TB SSD",hetzner,true,44.00,Volumes
 block-1tb,"Block storage, 1 TB SSD",scaleway,true,94.90,Block Storage 5K
 block-1tb,"Block storage, 1 TB SSD",ovhcloud,true,86.00,Block Storage high-speed
-block-1tb,"Block storage, 1 TB SSD",exoscale,true,102.20,Block Storage volume
+block-1tb,"Block storage, 1 TB SSD",exoscale,true,95.20,Block Storage volume
 object-1tb,"Object storage, 1 TB",aws,false,22.30,S3 Standard
 object-1tb,"Object storage, 1 TB",azure,false,17.80,"Blob Storage, General Block Blob v2, Hot LRS"
 object-1tb,"Object storage, 1 TB",gcp,false,20.90,"Cloud Storage Standard, regional europe-west3"
@@ -46,7 +46,7 @@ object-1tb,"Object storage, 1 TB",upcloud,true,20.00,Managed Object Storage
 object-1tb,"Object storage, 1 TB",hetzner,true,6.40,Object Storage
 object-1tb,"Object storage, 1 TB",scaleway,true,16.10,Object Storage Standard Multi-AZ
 object-1tb,"Object storage, 1 TB",ovhcloud,true,14.00,"Object Storage Standard (S3 API), 3-AZ"
-object-1tb,"Object storage, 1 TB",exoscale,true,20.10,"Simple Object Storage (SOS), Tier 1 (first 512 TiB)"
+object-1tb,"Object storage, 1 TB",exoscale,true,18.70,"Simple Object Storage (SOS), Tier 1 (first 512 TiB)"
 egress-1tb,"Internet egress, 1 TB from one server",aws,false,73.71,"Tiers from AWS price list API (EU (Frankfurt) -> External, usagetype EUC1-DataTransfer-Out-Bytes); first tier described as 'beyond the global free tier'. 100 GB free tier quoted on https://aws.amazon.com/ec2/pricing/on-demand/. Excl. tax."
 egress-1tb,"Internet egress, 1 TB from one server",azure,false,71.28,"Tiers apply above the 100 GB free allowance (API tier boundaries minus 100 GB). Default routing via Microsoft Premium Global Network ('Rtn Preference: MGN', 'Standard Data Transfer Out'). Tier boundaries are the API's tierMinimumUnits; the pricing page states First 100 GB / Next 10 TB / Next 40 TB / Next 100 TB / Next 350 TB (1 TB = 1,000 GB), contact sales over 500 TB. Routing preference 'Internet' is cheaper: 0.08/0.065/0.06/0.04. Pricing page: https://azure.microsoft.com/en-us/pricing/details/bandwidth/"
 egress-1tb,"Internet egress, 1 TB from one server",gcp,false,109.20,"Premium Tier (default), destination Europe. Destination North America/Asia: 0.12/0.11/0.085; Australia, Indonesia, Korea, South America, Saudi Arabia: 0.19/0.18/0.15; Middle East/Africa: 0.15/0.13/0.11; China: 0.23/0.22/0.20. Read from the Frankfurt table embedded in the page."
@@ -94,4 +94,4 @@ stack,Example stack,upcloud,true,496.00,managed PostgreSQL
 stack,Example stack,hetzner,true,336.85,no managed PostgreSQL: self-run on a 2 vCPU 8 GB server
 stack,Example stack,scaleway,true,363.92,managed PostgreSQL
 stack,Example stack,ovhcloud,true,430.19,managed PostgreSQL
-stack,Example stack,exoscale,true,701.44,managed PostgreSQL
+stack,Example stack,exoscale,true,696.54,managed PostgreSQL
