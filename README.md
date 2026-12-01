@@ -1,7 +1,7 @@
 # EU Cloud Price Index
 
 What the same infrastructure costs on **AWS, Azure and Google Cloud** and on the **EU-owned clouds UpCloud, Hetzner,
-Scaleway and OVHcloud**, in euros, refreshed every month from the providers' own price lists.
+Scaleway, OVHcloud and Exoscale**, in euros, refreshed every month from the providers' own price lists.
 
 - **Open data**: [`data/eu-cloud-prices.json`](data/eu-cloud-prices.json) (every server type plus unit prices) and
   [`data/eu-cloud-prices.csv`](data/eu-cloud-prices.csv) (the table below). CC BY 4.0.
@@ -12,33 +12,33 @@ Scaleway and OVHcloud**, in euros, refreshed every month from the providers' own
 ## The index
 
 <!-- prices:start -->
-_EUR per month, excluding VAT. Server prices fetched 2026-11-21, other prices checked 2026-10-28, USD at 1.0990 per EUR (ECB, 2026-11-20). Lowest in bold._
+_EUR per month, excluding VAT. Server prices fetched 2026-11-21 to 2026-12-01, other prices checked 2026-10-28, USD at 1.0990 per EUR (ECB, 2026-11-20). Lowest in bold._
 
-| | AWS | Azure | Google Cloud | UpCloud 🇪🇺 | Hetzner 🇪🇺 | Scaleway 🇪🇺 | OVHcloud 🇪🇺 | 
-|---|--:|--:|--:|--:|--:|--:|--:|
-| Server, 2 vCPU, 8 GB | €68.74 | €68.18 | €57.34 | €38.00 | €42.99 | €40.95 | **€37.38** | 
-| Server, 4 vCPU, 16 GB | €138 | €136 | €115 | €92.00 | €85.99 | **€67.76** | €74.68 | 
-| Server, 8 vCPU, 32 GB | €275 | €273 | €229 | €192 | **€138** | €139 | €149 | 
-| Server, 16 vCPU, 64 GB | €550 | €545 | €459 | €384 | **€276** | €280 | €299 | 
-| Block storage, 1 TB SSD | €86.60 | €86.40 | €109 | €220 | **€44.00** | €94.90 | €86.00 | 
-| Object storage, 1 TB | €22.30 | €17.80 | €20.90 | €20.00 | **€6.40** | €16.10 | €14.00 | 
-| Internet egress, 1 TB from one server | €73.71 | €71.28 | €109 | **included** | **included** | **included** | **included** | 
-| Internet egress, 10 TB from one server | €811 | €784 | €1,010 | **included** | **included** | **included** | **included** | 
-| Managed load balancer | €17.93 | €16.61 | €16.61 | €30.00 | €7.49 | €16.79 | **€6.00** | 
-| Managed Kubernetes control plane | €66.42 | €66.42 | €66.42 | **€60.00** | – | €80.30 | €65.70 | 
-| Managed PostgreSQL, 2 vCPU, 8 GB | €133 | €141 | €111 | **€60.00** | – | €80.30 | €143 | 
-| **Example stack**¹ | €784 | €778 | €756 | €496 | **€337** | €364 | €430 | 
+| | AWS | Azure | Google Cloud | UpCloud 🇪🇺 | Hetzner 🇪🇺 | Scaleway 🇪🇺 | OVHcloud 🇪🇺 | Exoscale 🇪🇺 | 
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| Server, 2 vCPU, 8 GB | €68.74 | €68.18 | €57.34 | €38.00 | €42.99 | €40.95 | **€37.38** | €68.13 | 
+| Server, 4 vCPU, 16 GB | €138 | €136 | €115 | €92.00 | €85.99 | **€67.76** | €74.68 | €136 | 
+| Server, 8 vCPU, 32 GB | €275 | €273 | €229 | €192 | **€138** | €139 | €149 | €273 | 
+| Server, 16 vCPU, 64 GB | €550 | €545 | €459 | €384 | **€276** | €280 | €299 | €681 | 
+| Block storage, 1 TB SSD | €86.60 | €86.40 | €109 | €220 | **€44.00** | €94.90 | €86.00 | €102 | 
+| Object storage, 1 TB | €22.30 | €17.80 | €20.90 | €20.00 | **€6.40** | €16.10 | €14.00 | €20.10 | 
+| Internet egress, 1 TB from one server | €73.71 | €71.28 | €109 | **included** | **included** | **included** | **included** | **included** | 
+| Internet egress, 10 TB from one server | €811 | €784 | €1,010 | **included** | **included** | **included** | **included** | €166 | 
+| Managed load balancer | €17.93 | €16.61 | €16.61 | €30.00 | €7.49 | €16.79 | **€6.00** | €25.35 | 
+| Managed Kubernetes control plane | €66.42 | €66.42 | €66.42 | €60.00 | – | €80.30 | €65.70 | **€40.15** | 
+| Managed PostgreSQL, 2 vCPU, 8 GB | €133 | €141 | €111 | **€60.00** | – | €80.30 | €143 | €196 | 
+| **Example stack**¹ | €784 | €778 | €756 | €496 | **€337** | €364 | €430 | €701 | 
 
 ¹ 3 servers with 4 vCPU and 16 GB, 500 GB block storage, 1 TB object storage, 2 TB internet egress, one load balancer and managed PostgreSQL with 2 vCPU and 8 GB. Where a provider has no managed PostgreSQL, the stack runs it on one more server.
 
 <details><summary>Which server each basket picked</summary>
 
-| | AWS | Azure | Google Cloud | UpCloud | Hetzner | Scaleway | OVHcloud | 
-|---|---|---|---|---|---|---|---|
-| Server, 2 vCPU, 8 GB | `m6a.large` | `Standard_D2a_v4` | `e2-standard-2` | `PREMIUM-2xCPU-8GB` | `CCX13` | `PRO2-XXS` | `b3-8` | 
-| Server, 4 vCPU, 16 GB | `m6a.xlarge` | `Standard_D4a_v4` | `e2-standard-4` | `PREMIUM-4xCPU-16GB` | `CCX23` | `GP1-XS` | `b3-16` | 
-| Server, 8 vCPU, 32 GB | `m6a.2xlarge` | `Standard_D8a_v4` | `e2-standard-8` | `PREMIUM-8xCPU-32GB` | `CCX33` | `GP1-S` | `b3-32` | 
-| Server, 16 vCPU, 64 GB | `m6a.4xlarge` | `Standard_D16a_v4` | `e2-standard-16` | `PREMIUM-16xCPU-64GB` | `CCX43` | `GP1-M` | `b3-64` | 
+| | AWS | Azure | Google Cloud | UpCloud | Hetzner | Scaleway | OVHcloud | Exoscale | 
+|---|---|---|---|---|---|---|---|---|
+| Server, 2 vCPU, 8 GB | `m6a.large` | `Standard_D2a_v4` | `e2-standard-2` | `PREMIUM-2xCPU-8GB` | `CCX13` | `PRO2-XXS` | `b3-8` | `standard.large` | 
+| Server, 4 vCPU, 16 GB | `m6a.xlarge` | `Standard_D4a_v4` | `e2-standard-4` | `PREMIUM-4xCPU-16GB` | `CCX23` | `GP1-XS` | `b3-16` | `standard.extra-large` | 
+| Server, 8 vCPU, 32 GB | `m6a.2xlarge` | `Standard_D8a_v4` | `e2-standard-8` | `PREMIUM-8xCPU-32GB` | `CCX33` | `GP1-S` | `b3-32` | `standard.huge` | 
+| Server, 16 vCPU, 64 GB | `m6a.4xlarge` | `Standard_D16a_v4` | `e2-standard-16` | `PREMIUM-16xCPU-64GB` | `CCX43` | `GP1-M` | `b3-64` | `cpu.mega` | 
 
 </details>
 <!-- prices:end -->
@@ -49,7 +49,7 @@ _EUR per month, excluding VAT. Server prices fetched 2026-11-21, other prices ch
 - A month is 730 hours, or less when the provider caps billing below that (UpCloud: 672 hours).
 - USD prices are converted at the European Central Bank reference rate of the date shown.
 - Locations: AWS `eu-central-1`, Azure `germanywestcentral`, Google Cloud `europe-west3` (all Frankfurt),
-  UpCloud `de-fra1`, Hetzner `fsn1`, Scaleway `fr-par-1`, OVHcloud Public Cloud (same price across its EU regions).
+  UpCloud `de-fra1`, Hetzner `fsn1`, Scaleway `fr-par-1`, OVHcloud Public Cloud (same price across its EU regions), Exoscale `de-fra-1` (same price in every zone).
 - **Server baskets** take the cheapest x86 server with at least the stated vCPU and memory from general-purpose,
   compute- or memory-optimised ranges. Shared-core and burstable servers (AWS `t*`, Azure `B*`, Hetzner `CX`/`CPX`,
   Scaleway `BASIC`/`DEV`) are left out, and a vCPU counts as a vCPU. Real performance per vCPU differs between

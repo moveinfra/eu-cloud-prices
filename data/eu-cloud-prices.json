@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-21",
+  "generated": "2026-12-01",
   "currency": "EUR",
   "license": "CC BY 4.0, MoveInfra (https://moveinfra.eu/)",
   "fx": {
@@ -89,6 +89,17 @@
       "serverSource": "https://eu.api.ovh.com/v1/order/catalog/public/cloud?ovhSubsidiary=DE",
       "serversFetched": "2026-11-21",
       "note": "Hourly price x 730. OVHcloud also offers cheaper monthly billing for some ranges."
+    },
+    {
+      "id": "exoscale",
+      "name": "Exoscale",
+      "euOwned": true,
+      "region": "de-fra-1",
+      "location": "Frankfurt",
+      "sourceCurrency": "EUR",
+      "serverSource": "https://portal.exoscale.com/api/pricing/opencompute",
+      "serversFetched": "2026-12-01",
+      "note": "Hourly price x 730. Each instance includes a public IPv4 address and 1 TiB of outbound traffic a month."
     }
   ],
   "baskets": [
@@ -103,6 +114,10 @@
         "azure": {
           "monthly": 68.18,
           "detail": "Standard_D2a_v4"
+        },
+        "exoscale": {
+          "monthly": 68.13,
+          "detail": "standard.large"
         },
         "gcp": {
           "monthly": 57.34,
@@ -138,6 +153,10 @@
           "monthly": 136.29,
           "detail": "Standard_D4a_v4"
         },
+        "exoscale": {
+          "monthly": 136.27,
+          "detail": "standard.extra-large"
+        },
         "gcp": {
           "monthly": 114.7,
           "detail": "e2-standard-4"
@@ -171,6 +190,10 @@
         "azure": {
           "monthly": 272.58,
           "detail": "Standard_D8a_v4"
+        },
+        "exoscale": {
+          "monthly": 272.54,
+          "detail": "standard.huge"
         },
         "gcp": {
           "monthly": 229.39,
@@ -206,6 +229,10 @@
           "monthly": 545.24,
           "detail": "Standard_D16a_v4"
         },
+        "exoscale": {
+          "monthly": 681.33,
+          "detail": "cpu.mega"
+        },
         "gcp": {
           "monthly": 458.78,
           "detail": "e2-standard-16"
@@ -239,6 +266,10 @@
         "azure": {
           "monthly": 86.4,
           "detail": "Premium SSD v2 (Premium LRS provisioned capacity)"
+        },
+        "exoscale": {
+          "monthly": 102.2,
+          "detail": "Block Storage volume"
         },
         "gcp": {
           "monthly": 109.2,
@@ -274,6 +305,10 @@
           "monthly": 17.8,
           "detail": "Blob Storage, General Block Blob v2, Hot LRS"
         },
+        "exoscale": {
+          "monthly": 20.1,
+          "detail": "Simple Object Storage (SOS), Tier 1 (first 512 TiB)"
+        },
         "gcp": {
           "monthly": 20.9,
           "detail": "Cloud Storage Standard, regional europe-west3"
@@ -307,6 +342,10 @@
         "azure": {
           "monthly": 71.28,
           "detail": "Tiers apply above the 100 GB free allowance (API tier boundaries minus 100 GB). Default routing via Microsoft Premium Global Network ('Rtn Preference: MGN', 'Standard Data Transfer Out'). Tier boundaries are the API's tierMinimumUnits; the pricing page states First 100 GB / Next 10 TB / Next 40 TB / Next 100 TB / Next 350 TB (1 TB = 1,000 GB), contact sales over 500 TB. Routing preference 'Internet' is cheaper: 0.08/0.065/0.06/0.04. Pricing page: https://azure.microsoft.com/en-us/pricing/details/bandwidth/"
+        },
+        "exoscale": {
+          "monthly": 0,
+          "detail": "Price feed https://portal.exoscale.com/api/pricing/network: traffic EUR 0.02 per GiB, converted to EUR 0.0186 per GB. 1 TiB = 1,099.5 GB. Inbound traffic and traffic between Exoscale zones, instances, SOS and DBaaS is free."
         },
         "gcp": {
           "monthly": 109.2,
@@ -342,6 +381,10 @@
           "monthly": 784.08,
           "detail": "Tiers apply above the 100 GB free allowance (API tier boundaries minus 100 GB). Default routing via Microsoft Premium Global Network ('Rtn Preference: MGN', 'Standard Data Transfer Out'). Tier boundaries are the API's tierMinimumUnits; the pricing page states First 100 GB / Next 10 TB / Next 40 TB / Next 100 TB / Next 350 TB (1 TB = 1,000 GB), contact sales over 500 TB. Routing preference 'Internet' is cheaper: 0.08/0.065/0.06/0.04. Pricing page: https://azure.microsoft.com/en-us/pricing/details/bandwidth/"
         },
+        "exoscale": {
+          "monthly": 165.55,
+          "detail": "Price feed https://portal.exoscale.com/api/pricing/network: traffic EUR 0.02 per GiB, converted to EUR 0.0186 per GB. 1 TiB = 1,099.5 GB. Inbound traffic and traffic between Exoscale zones, instances, SOS and DBaaS is free."
+        },
         "gcp": {
           "monthly": 1010.32,
           "detail": "Premium Tier (default), destination Europe. Destination North America/Asia: 0.12/0.11/0.085; Australia, Indonesia, Korea, South America, Saudi Arabia: 0.19/0.18/0.15; Middle East/Africa: 0.15/0.13/0.11; China: 0.23/0.22/0.20. Read from the Frankfurt table embedded in the page."
@@ -375,6 +418,10 @@
         "azure": {
           "monthly": 16.61,
           "detail": "Standard Load Balancer"
+        },
+        "exoscale": {
+          "monthly": 25.35,
+          "detail": "Network Load Balancer (L4, IPv4)"
         },
         "gcp": {
           "monthly": 16.61,
@@ -410,6 +457,10 @@
           "monthly": 66.42,
           "detail": "AKS Standard tier (Uptime SLA)"
         },
+        "exoscale": {
+          "monthly": 40.15,
+          "detail": "SKS Pro cluster (99.95% SLA)"
+        },
         "gcp": {
           "monthly": 66.42,
           "detail": "GKE cluster management fee"
@@ -441,6 +492,10 @@
           "monthly": 140.82,
           "detail": "D2ds_v5 (General Purpose)"
         },
+        "exoscale": {
+          "monthly": 196.08,
+          "detail": "startup-8 (Startup, 1 node, 4 vCPU, 8 GB, 175 GB storage included)"
+        },
         "gcp": {
           "monthly": 110.53,
           "detail": "db-custom-2-8192 (Cloud SQL Enterprise edition, General Purpose)"
@@ -470,6 +525,10 @@
         },
         "azure": {
           "monthly": 777.78,
+          "detail": "managed PostgreSQL"
+        },
+        "exoscale": {
+          "monthly": 701.44,
           "detail": "managed PostgreSQL"
         },
         "gcp": {
@@ -613,6 +672,51 @@
         ],
         "source": "https://prices.azure.com/api/retail/prices?$filter=serviceName eq 'Bandwidth' and armRegionName eq 'germanywestcentral'",
         "note": "Tiers apply above the 100 GB free allowance (API tier boundaries minus 100 GB). Default routing via Microsoft Premium Global Network ('Rtn Preference: MGN', 'Standard Data Transfer Out'). Tier boundaries are the API's tierMinimumUnits; the pricing page states First 100 GB / Next 10 TB / Next 40 TB / Next 100 TB / Next 350 TB (1 TB = 1,000 GB), contact sales over 500 TB. Routing preference 'Internet' is cheaper: 0.08/0.065/0.06/0.04. Pricing page: https://azure.microsoft.com/en-us/pricing/details/bandwidth/"
+      }
+    },
+    "exoscale": {
+      "blockStorageGBMonth": {
+        "price": 0.1022,
+        "product": "Block Storage volume",
+        "source": "https://www.exoscale.com/pricing/",
+        "note": "Price feed https://portal.exoscale.com/api/pricing/blockstorage: EUR 0.00014 per GiB-hour x 730. Instance local SSD is billed at the same rate."
+      },
+      "objectStorageGBMonth": {
+        "price": 0.0201,
+        "product": "Simple Object Storage (SOS), Tier 1 (first 512 TiB)",
+        "source": "https://www.exoscale.com/pricing/",
+        "note": "Price feed https://portal.exoscale.com/api/pricing/sos: EUR 0.0000275 per GiB-hour x 730. Minimum billable object size 128 KiB. SOS outbound traffic EUR 0.02 per GiB."
+      },
+      "loadBalancerMonthly": {
+        "price": 25.35,
+        "product": "Network Load Balancer (L4, IPv4)",
+        "source": "https://www.exoscale.com/pricing/",
+        "note": "Price feed https://portal.exoscale.com/api/pricing/network: EUR 0.03472 per hour x 730. No managed L7 (HTTP) load balancer."
+      },
+      "kubernetesMonthly": {
+        "price": 40.15,
+        "product": "SKS Pro cluster (99.95% SLA)",
+        "source": "https://www.exoscale.com/pricing/",
+        "note": "Price feed https://portal.exoscale.com/api/pricing/sks: EUR 0.054995 per hour x 730. The Starter cluster (no SLA) is free."
+      },
+      "postgres2vCPU8GBMonthly": {
+        "price": 196.08,
+        "product": "startup-8 (Startup, 1 node, 4 vCPU, 8 GB, 175 GB storage included)",
+        "source": "https://www.exoscale.com/pricing/",
+        "note": "Price feed https://portal.exoscale.com/api/pricing/dbaas-pg: EUR 0.2686 per hour x 730. Exoscale has no 2 vCPU / 8 GB plan; startup-8 is the smallest plan with 8 GB. startup-4 (2 vCPU, 4 GB, 80 GB) is EUR 99.86. Daily backup included. Runs on dedicated instances."
+      },
+      "egress": {
+        "freeGB": 1099.5,
+        "perServer": true,
+        "tiers": [
+          {
+            "fromGB": 0,
+            "toGB": null,
+            "perGB": 0.0186
+          }
+        ],
+        "source": "https://www.exoscale.com/pricing/",
+        "note": "Price feed https://portal.exoscale.com/api/pricing/network: traffic EUR 0.02 per GiB, converted to EUR 0.0186 per GB. 1 TiB = 1,099.5 GB. Inbound traffic and traffic between Exoscale zones, instances, SOS and DBaaS is free."
       }
     },
     "gcp": {
@@ -23357,6 +23461,216 @@
         "category": "other",
         "arch": "x86",
         "estimated": true
+      }
+    ],
+    "exoscale": [
+      {
+        "name": "standard.micro",
+        "vcpu": 1,
+        "memoryGiB": 0.5,
+        "monthly": 5.32,
+        "category": "general",
+        "arch": "x86"
+      },
+      {
+        "name": "standard.tiny",
+        "vcpu": 1,
+        "memoryGiB": 1,
+        "monthly": 10.64,
+        "category": "general",
+        "arch": "x86"
+      },
+      {
+        "name": "standard.small",
+        "vcpu": 2,
+        "memoryGiB": 2,
+        "monthly": 17.03,
+        "category": "general",
+        "arch": "x86"
+      },
+      {
+        "name": "standard.medium",
+        "vcpu": 2,
+        "memoryGiB": 4,
+        "monthly": 34.06,
+        "category": "general",
+        "arch": "x86"
+      },
+      {
+        "name": "standard.large",
+        "vcpu": 4,
+        "memoryGiB": 8,
+        "monthly": 68.13,
+        "category": "general",
+        "arch": "x86"
+      },
+      {
+        "name": "memory.extra-large",
+        "vcpu": 2,
+        "memoryGiB": 16,
+        "monthly": 102.2,
+        "category": "memory",
+        "arch": "x86"
+      },
+      {
+        "name": "storage.extra-large",
+        "vcpu": 4,
+        "memoryGiB": 16,
+        "monthly": 102.2,
+        "category": "storage",
+        "arch": "x86"
+      },
+      {
+        "name": "standard.extra-large",
+        "vcpu": 4,
+        "memoryGiB": 16,
+        "monthly": 136.27,
+        "category": "general",
+        "arch": "x86"
+      },
+      {
+        "name": "cpu.extra-large",
+        "vcpu": 8,
+        "memoryGiB": 16,
+        "monthly": 170.33,
+        "category": "compute",
+        "arch": "x86"
+      },
+      {
+        "name": "memory.huge",
+        "vcpu": 4,
+        "memoryGiB": 32,
+        "monthly": 204.4,
+        "category": "memory",
+        "arch": "x86"
+      },
+      {
+        "name": "storage.huge",
+        "vcpu": 8,
+        "memoryGiB": 32,
+        "monthly": 204.4,
+        "category": "storage",
+        "arch": "x86"
+      },
+      {
+        "name": "standard.huge",
+        "vcpu": 8,
+        "memoryGiB": 32,
+        "monthly": 272.54,
+        "category": "general",
+        "arch": "x86"
+      },
+      {
+        "name": "cpu.huge",
+        "vcpu": 16,
+        "memoryGiB": 32,
+        "monthly": 340.66,
+        "category": "compute",
+        "arch": "x86"
+      },
+      {
+        "name": "memory.mega",
+        "vcpu": 8,
+        "memoryGiB": 64,
+        "monthly": 408.8,
+        "category": "memory",
+        "arch": "x86"
+      },
+      {
+        "name": "storage.mega",
+        "vcpu": 12,
+        "memoryGiB": 64,
+        "monthly": 408.8,
+        "category": "storage",
+        "arch": "x86"
+      },
+      {
+        "name": "standard.mega",
+        "vcpu": 12,
+        "memoryGiB": 64,
+        "monthly": 545.07,
+        "category": "general",
+        "arch": "x86"
+      },
+      {
+        "name": "cpu.mega",
+        "vcpu": 32,
+        "memoryGiB": 64,
+        "monthly": 681.33,
+        "category": "compute",
+        "arch": "x86"
+      },
+      {
+        "name": "memory.titan",
+        "vcpu": 12,
+        "memoryGiB": 128,
+        "monthly": 817.6,
+        "category": "memory",
+        "arch": "x86"
+      },
+      {
+        "name": "storage.titan",
+        "vcpu": 16,
+        "memoryGiB": 128,
+        "monthly": 817.6,
+        "category": "storage",
+        "arch": "x86"
+      },
+      {
+        "name": "standard.titan",
+        "vcpu": 16,
+        "memoryGiB": 128,
+        "monthly": 1090.13,
+        "category": "general",
+        "arch": "x86"
+      },
+      {
+        "name": "cpu.titan",
+        "vcpu": 40,
+        "memoryGiB": 128,
+        "monthly": 1362.67,
+        "category": "compute",
+        "arch": "x86"
+      },
+      {
+        "name": "storage.jumbo",
+        "vcpu": 24,
+        "memoryGiB": 225,
+        "monthly": 1362.67,
+        "category": "storage",
+        "arch": "x86"
+      },
+      {
+        "name": "cpu.titan48c",
+        "vcpu": 48,
+        "memoryGiB": 128,
+        "monthly": 1543.65,
+        "category": "compute",
+        "arch": "x86"
+      },
+      {
+        "name": "standard.jumbo",
+        "vcpu": 24,
+        "memoryGiB": 225,
+        "monthly": 1635.2,
+        "category": "general",
+        "arch": "x86"
+      },
+      {
+        "name": "standard.colossus",
+        "vcpu": 40,
+        "memoryGiB": 320,
+        "monthly": 2180.26,
+        "category": "general",
+        "arch": "x86"
+      },
+      {
+        "name": "cpu.colossus",
+        "vcpu": 80,
+        "memoryGiB": 320,
+        "monthly": 2714.69,
+        "category": "compute",
+        "arch": "x86"
       }
     ],
     "gcp": [

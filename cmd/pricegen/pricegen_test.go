@@ -104,3 +104,27 @@ func TestUpCloudCategory(t *testing.T) {
 		}
 	}
 }
+
+func TestFetchedRange(t *testing.T) {
+	ps := []Provider{{Fetched: "2026-11-21"}, {Fetched: "manual"}, {Fetched: "2026-12-01"}, {Fetched: "2026-11-21"}}
+	if got := fetchedRange(ps, "x"); got != "2026-11-21 to 2026-12-01" {
+		t.Fatalf("range = %q", got)
+	}
+	if got := fetchedRange(ps[:2], "x"); got != "2026-11-21" {
+		t.Fatalf("one date = %q", got)
+	}
+	if got := fetchedRange([]Provider{{Fetched: "manual"}}, "x"); got != "x" {
+		t.Fatalf("fallback = %q", got)
+	}
+}
+
+func TestExoscaleCategory(t *testing.T) {
+	for fam, want := range map[string]string{"standard": "general", "cpu": "compute", "memory": "memory", "storage": "storage"} {
+		if got, ok := exoscaleCategory(fam); !ok || got != want {
+			t.Errorf("%s = %q, %v", fam, got, ok)
+		}
+	}
+	if _, ok := exoscaleCategory("gpu3"); ok {
+		t.Error("GPU families must be left out")
+	}
+}

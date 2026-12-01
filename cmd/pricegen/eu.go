@@ -286,3 +286,77 @@ func parseFloat(s string, f *float64) error {
 	_, err := fmt.Sscan(s, f)
 	return err
 }
+
+// fetchExoscale reads instance sizes from the public Exoscale API (Frankfurt zone de-fra-1) and their EUR prices from
+// the public price feed behind exoscale.com/pricing. Exoscale charges the same price in every zone.
+func fetchExoscale() (*Source, error) {
+	const types = "https://api-de-fra-1.exoscale.com/v2/instance-type"
+	const prices = "https://portal.exoscale.com/api/pricing/opencompute"
+	var list struct {
+		Types []struct {
+			Family string   `json:"family"`
+			Size   string   `json:"size"`
+			CPUs   float64  `json:"cpus"`
+			Memory float64  `json:"memory"` // bytes
+			GPUs   int      `json:"gpus"`
+			Zones  []string `json:"zones"`
+		} `json:"instance-types"`
+	}
+	if err := getJSON(types, nil, &list); err != nil {
+		return nil, err
+	}
+	var feed struct {
+		EUR map[string]string `json:"eur"`
+	}
+	if err := getJSON(prices, nil, &feed); err != nil {
+		return nil, err
+	}
+	src := &Source{Currency: "EUR", Source: prices,
+		Note: "Hourly price x 730. Each instance includes a public IPv4 address and 1 TiB of outbound traffic a month."}
+	for _, t := range list.Types {
+		cat, ok := exoscaleCategory(t.Family)
+		if !ok || t.GPUs > 0 || !contains(t.Zones, "de-fra-1") {
+			continue
+		}
+		// The price feed names standard sizes without the family: running_large, running_cpu_large, ...
+		key := "running_" + strings.ReplaceAll(t.Size, "-", "_")
+		if t.Family != "standard" {
+			key = "running_" + t.Family + "_" + strings.ReplaceAll(t.Size, "-", "_")
+		}
+		name := t.Family + "." + t.Size // the name the Exoscale CLI and Terraform use
+		var hourly float64
+		if parseFloat(feed.EUR[key], &hourly) != nil || hourly <= 0 {
+			continue
+		}
+		src.Servers = append(src.Servers, Server{Name: name, VCPU: t.CPUs, MemoryGiB: t.Memory / (1 << 30),
+			Monthly: hourly * hoursPerMonth, Category: cat, Arch: "x86"})
+	}
+	if len(src.Servers) == 0 {
+		return nil, fmt.Errorf("exoscale: no priced instance types in de-fra-1: the API changed")
+	}
+	return src, nil
+}
+
+// exoscaleCategory maps an Exoscale instance family to an index category; GPU families are left out.
+func exoscaleCategory(family string) (string, bool) {
+	switch family {
+	case "standard":
+		return "general", true
+	case "cpu":
+		return "compute", true
+	case "memory":
+		return "memory", true
+	case "storage":
+		return "storage", true
+	}
+	return "", false
+}
+
+func contains(list []string, s string) bool {
+	for _, v := range list {
+		if v == s {
+			return true
+		}
+	}
+	return false
+}

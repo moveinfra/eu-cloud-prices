@@ -1,0 +1,218 @@
+{
+  "provider": "exoscale",
+  "region": "de-fra-1",
+  "currency": "EUR",
+  "generated": "2026-12-01",
+  "source": "https://portal.exoscale.com/api/pricing/opencompute",
+  "note": "Hourly price x 730. Each instance includes a public IPv4 address and 1 TiB of outbound traffic a month.",
+  "servers": [
+    {
+      "name": "standard.micro",
+      "vcpu": 1,
+      "memoryGiB": 0.5,
+      "monthly": 5.32,
+      "category": "general",
+      "arch": "x86"
+    },
+    {
+      "name": "standard.tiny",
+      "vcpu": 1,
+      "memoryGiB": 1,
+      "monthly": 10.64,
+      "category": "general",
+      "arch": "x86"
+    },
+    {
+      "name": "standard.small",
+      "vcpu": 2,
+      "memoryGiB": 2,
+      "monthly": 17.03,
+      "category": "general",
+      "arch": "x86"
+    },
+    {
+      "name": "standard.medium",
+      "vcpu": 2,
+      "memoryGiB": 4,
+      "monthly": 34.06,
+      "category": "general",
+      "arch": "x86"
+    },
+    {
+      "name": "standard.large",
+      "vcpu": 4,
+      "memoryGiB": 8,
+      "monthly": 68.13,
+      "category": "general",
+      "arch": "x86"
+    },
+    {
+      "name": "memory.extra-large",
+      "vcpu": 2,
+      "memoryGiB": 16,
+      "monthly": 102.2,
+      "category": "memory",
+      "arch": "x86"
+    },
+    {
+      "name": "storage.extra-large",
+      "vcpu": 4,
+      "memoryGiB": 16,
+      "monthly": 102.2,
+      "category": "storage",
+      "arch": "x86"
+    },
+    {
+      "name": "standard.extra-large",
+      "vcpu": 4,
+      "memoryGiB": 16,
+      "monthly": 136.27,
+      "category": "general",
+      "arch": "x86"
+    },
+    {
+      "name": "cpu.extra-large",
+      "vcpu": 8,
+      "memoryGiB": 16,
+      "monthly": 170.33,
+      "category": "compute",
+      "arch": "x86"
+    },
+    {
+      "name": "memory.huge",
+      "vcpu": 4,
+      "memoryGiB": 32,
+      "monthly": 204.4,
+      "category": "memory",
+      "arch": "x86"
+    },
+    {
+      "name": "storage.huge",
+      "vcpu": 8,
+      "memoryGiB": 32,
+      "monthly": 204.4,
+      "category": "storage",
+      "arch": "x86"
+    },
+    {
+      "name": "standard.huge",
+      "vcpu": 8,
+      "memoryGiB": 32,
+      "monthly": 272.54,
+      "category": "general",
+      "arch": "x86"
+    },
+    {
+      "name": "cpu.huge",
+      "vcpu": 16,
+      "memoryGiB": 32,
+      "monthly": 340.66,
+      "category": "compute",
+      "arch": "x86"
+    },
+    {
+      "name": "memory.mega",
+      "vcpu": 8,
+      "memoryGiB": 64,
+      "monthly": 408.8,
+      "category": "memory",
+      "arch": "x86"
+    },
+    {
+      "name": "storage.mega",
+      "vcpu": 12,
+      "memoryGiB": 64,
+      "monthly": 408.8,
+      "category": "storage",
+      "arch": "x86"
+    },
+    {
+      "name": "standard.mega",
+      "vcpu": 12,
+      "memoryGiB": 64,
+      "monthly": 545.07,
+      "category": "general",
+      "arch": "x86"
+    },
+    {
+      "name": "cpu.mega",
+      "vcpu": 32,
+      "memoryGiB": 64,
+      "monthly": 681.33,
+      "category": "compute",
+      "arch": "x86"
+    },
+    {
+      "name": "memory.titan",
+      "vcpu": 12,
+      "memoryGiB": 128,
+      "monthly": 817.6,
+      "category": "memory",
+      "arch": "x86"
+    },
+    {
+      "name": "storage.titan",
+      "vcpu": 16,
+      "memoryGiB": 128,
+      "monthly": 817.6,
+      "category": "storage",
+      "arch": "x86"
+    },
+    {
+      "name": "standard.titan",
+      "vcpu": 16,
+      "memoryGiB": 128,
+      "monthly": 1090.13,
+      "category": "general",
+      "arch": "x86"
+    },
+    {
+      "name": "cpu.titan",
+      "vcpu": 40,
+      "memoryGiB": 128,
+      "monthly": 1362.67,
+      "category": "compute",
+      "arch": "x86"
+    },
+    {
+      "name": "storage.jumbo",
+      "vcpu": 24,
+      "memoryGiB": 225,
+      "monthly": 1362.67,
+      "category": "storage",
+      "arch": "x86"
+    },
+    {
+      "name": "cpu.titan48c",
+      "vcpu": 48,
+      "memoryGiB": 128,
+      "monthly": 1543.65,
+      "category": "compute",
+      "arch": "x86"
+    },
+    {
+      "name": "standard.jumbo",
+      "vcpu": 24,
+      "memoryGiB": 225,
+      "monthly": 1635.2,
+      "category": "general",
+      "arch": "x86"
+    },
+    {
+      "name": "standard.colossus",
+      "vcpu": 40,
+      "memoryGiB": 320,
+      "monthly": 2180.26,
+      "category": "general",
+      "arch": "x86"
+    },
+    {
+      "name": "cpu.colossus",
+      "vcpu": 80,
+      "memoryGiB": 320,
+      "monthly": 2714.69,
+      "category": "compute",
+      "arch": "x86"
+    }
+  ]
+}

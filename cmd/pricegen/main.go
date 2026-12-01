@@ -62,6 +62,7 @@ var fetchers = map[string]fetcher{
 	"hetzner":  {"fsn1", fetchHetzner, "HCLOUD_TOKEN"},
 	"scaleway": {"fr-par-1", fetchScaleway, ""},
 	"ovhcloud": {"DE", fetchOVH, ""},
+	"exoscale": {"de-fra-1", fetchExoscale, ""},
 }
 
 var client = &http.Client{Timeout: 30 * time.Minute}

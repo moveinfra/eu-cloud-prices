@@ -31,6 +31,7 @@ var providerInfo = []Provider{
 	{ID: "hetzner", Name: "Hetzner", EUOwned: true, Location: "Falkenstein"},
 	{ID: "scaleway", Name: "Scaleway", EUOwned: true, Location: "Paris"},
 	{ID: "ovhcloud", Name: "OVHcloud", EUOwned: true, Location: "Europe"},
+	{ID: "exoscale", Name: "Exoscale", EUOwned: true, Location: "Frankfurt"},
 }
 
 // Unit is a single unit price in EUR with where it came from.
@@ -357,7 +358,7 @@ func writeReadme(idx *Index, checked string) error {
 	var b strings.Builder
 	b.WriteString(start + "\n")
 	fmt.Fprintf(&b, "_EUR per month, excluding VAT. Server prices fetched %s, other prices checked %s, USD at %.4f per EUR (ECB, %s). Lowest in bold._\n\n",
-		idx.Generated, checked, idx.FX.USDPerEUR, idx.FX.Date)
+		fetchedRange(idx.Providers, idx.Generated), checked, idx.FX.USDPerEUR, idx.FX.Date)
 	b.WriteString("| | ")
 	for _, p := range idx.Providers {
 		name := p.Name
@@ -471,4 +472,28 @@ func firstNonEmpty(ss ...string) string {
 		}
 	}
 	return ""
+}
+
+// fetchedRange is the date the server lists were fetched, or the first and last date when providers were fetched on
+// different days (a provider added between two monthly runs).
+func fetchedRange(providers []Provider, fallback string) string {
+	lo, hi := "", ""
+	for _, p := range providers {
+		if len(p.Fetched) != len("2006-01-02") {
+			continue // "manual"
+		}
+		if lo == "" || p.Fetched < lo {
+			lo = p.Fetched
+		}
+		if p.Fetched > hi {
+			hi = p.Fetched
+		}
+	}
+	switch {
+	case lo == "":
+		return fallback
+	case lo == hi:
+		return lo
+	}
+	return lo + " to " + hi
 }

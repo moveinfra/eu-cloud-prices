@@ -855,6 +855,62 @@
         "source": "https://eu.api.ovh.com/v1/order/catalog/public/cloud?ovhSubsidiary=DE",
         "note": "MKS Free plan €0/h; Standard multi-zones also €0.09/h."
       }
+    },
+    "exoscale": {
+      "region": "de-fra-1 (Frankfurt); Exoscale charges the same price in every zone. Unit prices checked 2026-12-01.",
+      "egress": {
+        "currency": "EUR",
+        "freeGBPerMonth": 1099.5,
+        "freeScope": "per server: 1.42 GiB of outbound traffic per running instance per hour (1 TiB a month), pooled across the organisation's instances",
+        "tiers": [
+          {
+            "fromGB": 0,
+            "toGB": null,
+            "perGB": 0.0186
+          }
+        ],
+        "source": "https://www.exoscale.com/pricing/",
+        "note": "Price feed https://portal.exoscale.com/api/pricing/network: traffic EUR 0.02 per GiB, converted to EUR 0.0186 per GB. 1 TiB = 1,099.5 GB. Inbound traffic and traffic between Exoscale zones, instances, SOS and DBaaS is free."
+      },
+      "objectStorage": {
+        "product": "Simple Object Storage (SOS), Tier 1 (first 512 TiB)",
+        "currency": "EUR",
+        "perGBMonth": 0.0201,
+        "source": "https://www.exoscale.com/pricing/",
+        "note": "Price feed https://portal.exoscale.com/api/pricing/sos: EUR 0.0000275 per GiB-hour x 730. Minimum billable object size 128 KiB. SOS outbound traffic EUR 0.02 per GiB."
+      },
+      "blockStorage": {
+        "product": "Block Storage volume",
+        "currency": "EUR",
+        "perGBMonth": 0.1022,
+        "source": "https://www.exoscale.com/pricing/",
+        "note": "Price feed https://portal.exoscale.com/api/pricing/blockstorage: EUR 0.00014 per GiB-hour x 730. Instance local SSD is billed at the same rate."
+      },
+      "managedPostgres": {
+        "plan": "startup-8 (Startup, 1 node, 4 vCPU, 8 GB, 175 GB storage included)",
+        "vcpu": 4,
+        "memoryGB": 8,
+        "monthly": 196.08,
+        "currency": "EUR",
+        "source": "https://www.exoscale.com/pricing/",
+        "note": "Price feed https://portal.exoscale.com/api/pricing/dbaas-pg: EUR 0.2686 per hour x 730. Exoscale has no 2 vCPU / 8 GB plan; startup-8 is the smallest plan with 8 GB. startup-4 (2 vCPU, 4 GB, 80 GB) is EUR 99.86. Daily backup included. Runs on dedicated instances."
+      },
+      "loadBalancer": {
+        "product": "Network Load Balancer (L4, IPv4)",
+        "currency": "EUR",
+        "hourly": 0.03472,
+        "monthly": 25.35,
+        "variable": "none per request; traffic billed as normal instance traffic",
+        "source": "https://www.exoscale.com/pricing/",
+        "note": "Price feed https://portal.exoscale.com/api/pricing/network: EUR 0.03472 per hour x 730. No managed L7 (HTTP) load balancer."
+      },
+      "kubernetesControlPlane": {
+        "product": "SKS Pro cluster (99.95% SLA)",
+        "currency": "EUR",
+        "monthly": 40.15,
+        "source": "https://www.exoscale.com/pricing/",
+        "note": "Price feed https://portal.exoscale.com/api/pricing/sks: EUR 0.054995 per hour x 730. The Starter cluster (no SLA) is free."
+      }
     }
   }
 }
