@@ -20,14 +20,14 @@ _EUR per month, excluding VAT. Server prices fetched 2026-11-21 to 2026-12-01, o
 | Server, 4 vCPU, 16 GB | €138 | €136 | €115 | €92.00 | €85.99 | **€67.76** | €74.68 | €136 | 
 | Server, 8 vCPU, 32 GB | €275 | €273 | €229 | €192 | **€138** | €139 | €149 | €273 | 
 | Server, 16 vCPU, 64 GB | €550 | €545 | €459 | €384 | **€276** | €280 | €299 | €681 | 
-| Block storage, 1 TB SSD | €86.60 | €86.40 | €109 | €220 | **€44.00** | €94.90 | €86.00 | €95.20 | 
-| Object storage, 1 TB | €22.30 | €17.80 | €20.90 | €20.00 | **€6.40** | €16.10 | €14.00 | €18.70 | 
-| Internet egress, 1 TB from one server | €73.71 | €71.28 | €109 | **included** | **included** | **included** | **included** | **included** | 
-| Internet egress, 10 TB from one server | €811 | €784 | €1,010 | **included** | **included** | **included** | **included** | €166 | 
+| Block storage, 1 TB SSD | €86.60 | €86.40 | €102 | €220 | **€44.00** | €94.90 | €86.00 | €95.20 | 
+| Object storage, 1 TB | €22.30 | €17.80 | €19.50 | €20.00 | **€6.40** | €16.10 | €14.00 | €18.70 | 
+| Internet egress, 1 TB from one server | €73.71 | €71.28 | €102 | **included** | **included** | **included** | **included** | **included** | 
+| Internet egress, 10 TB from one server | €811 | €784 | €941 | **included** | **included** | **included** | **included** | €166 | 
 | Managed load balancer | €17.93 | €16.61 | €16.61 | €30.00 | €7.49 | €16.79 | **€6.00** | €25.35 | 
 | Managed Kubernetes control plane | €66.42 | €66.42 | €66.42 | €60.00 | – | €80.30 | €65.70 | **€40.15** | 
 | Managed PostgreSQL, 2 vCPU, 8 GB | €133 | €141 | €111 | **€60.00** | – | €80.30 | €143 | €196 | 
-| **Example stack**¹ | €784 | €778 | €756 | €496 | **€337** | €364 | €430 | €697 | 
+| **Example stack**¹ | €784 | €778 | €737 | €496 | **€337** | €364 | €430 | €697 | 
 
 ¹ 3 servers with 4 vCPU and 16 GB, 500 GB block storage, 1 TB object storage, 2 TB internet egress, one load balancer and managed PostgreSQL with 2 vCPU and 8 GB. Where a provider has no managed PostgreSQL, the stack runs it on one more server.
 

@@ -33,7 +33,7 @@ server-16-64,"Server, 16 vCPU, 64 GB",ovhcloud,true,298.72,b3-64
 server-16-64,"Server, 16 vCPU, 64 GB",exoscale,true,681.33,cpu.mega
 block-1tb,"Block storage, 1 TB SSD",aws,false,86.60,EBS gp3
 block-1tb,"Block storage, 1 TB SSD",azure,false,86.40,Premium SSD v2 (Premium LRS provisioned capacity)
-block-1tb,"Block storage, 1 TB SSD",gcp,false,109.20,"Persistent Disk Balanced (pd-balanced), zonal"
+block-1tb,"Block storage, 1 TB SSD",gcp,false,101.70,"Persistent Disk Balanced (pd-balanced), zonal"
 block-1tb,"Block storage, 1 TB SSD",upcloud,true,220.00,MaxIOPS
 block-1tb,"Block storage, 1 TB SSD",hetzner,true,44.00,Volumes
 block-1tb,"Block storage, 1 TB SSD",scaleway,true,94.90,Block Storage 5K
@@ -41,7 +41,7 @@ block-1tb,"Block storage, 1 TB SSD",ovhcloud,true,86.00,Block Storage high-speed
 block-1tb,"Block storage, 1 TB SSD",exoscale,true,95.20,Block Storage volume
 object-1tb,"Object storage, 1 TB",aws,false,22.30,S3 Standard
 object-1tb,"Object storage, 1 TB",azure,false,17.80,"Blob Storage, General Block Blob v2, Hot LRS"
-object-1tb,"Object storage, 1 TB",gcp,false,20.90,"Cloud Storage Standard, regional europe-west3"
+object-1tb,"Object storage, 1 TB",gcp,false,19.50,"Cloud Storage Standard, regional europe-west3"
 object-1tb,"Object storage, 1 TB",upcloud,true,20.00,Managed Object Storage
 object-1tb,"Object storage, 1 TB",hetzner,true,6.40,Object Storage
 object-1tb,"Object storage, 1 TB",scaleway,true,16.10,Object Storage Standard Multi-AZ
@@ -49,7 +49,7 @@ object-1tb,"Object storage, 1 TB",ovhcloud,true,14.00,"Object Storage Standard (
 object-1tb,"Object storage, 1 TB",exoscale,true,18.70,"Simple Object Storage (SOS), Tier 1 (first 512 TiB)"
 egress-1tb,"Internet egress, 1 TB from one server",aws,false,73.71,"Tiers from AWS price list API (EU (Frankfurt) -> External, usagetype EUC1-DataTransfer-Out-Bytes); first tier described as 'beyond the global free tier'. 100 GB free tier quoted on https://aws.amazon.com/ec2/pricing/on-demand/. Excl. tax."
 egress-1tb,"Internet egress, 1 TB from one server",azure,false,71.28,"Tiers apply above the 100 GB free allowance (API tier boundaries minus 100 GB). Default routing via Microsoft Premium Global Network ('Rtn Preference: MGN', 'Standard Data Transfer Out'). Tier boundaries are the API's tierMinimumUnits; the pricing page states First 100 GB / Next 10 TB / Next 40 TB / Next 100 TB / Next 350 TB (1 TB = 1,000 GB), contact sales over 500 TB. Routing preference 'Internet' is cheaper: 0.08/0.065/0.06/0.04. Pricing page: https://azure.microsoft.com/en-us/pricing/details/bandwidth/"
-egress-1tb,"Internet egress, 1 TB from one server",gcp,false,109.20,"Premium Tier (default), destination Europe. Destination North America/Asia: 0.12/0.11/0.085; Australia, Indonesia, Korea, South America, Saudi Arabia: 0.19/0.18/0.15; Middle East/Africa: 0.15/0.13/0.11; China: 0.23/0.22/0.20. Read from the Frankfurt table embedded in the page."
+egress-1tb,"Internet egress, 1 TB from one server",gcp,false,101.70,"Premium Tier (default), destination Europe. Destination North America/Asia: 0.12/0.11/0.085; Australia, Indonesia, Korea, South America, Saudi Arabia: 0.19/0.18/0.15; Middle East/Africa: 0.15/0.13/0.11; China: 0.23/0.22/0.20. Read from the Frankfurt table embedded in the page."
 egress-1tb,"Internet egress, 1 TB from one server",upcloud,true,0.00,"No excess fees by default: above the share UpCloud may limit bandwidth to 100 Mbps for the rest of the month, or you can opt into a paid transfer model at €0.01/GB for the excess."
 egress-1tb,"Internet egress, 1 TB from one server",hetzner,true,0.00,"Page: 'For each additional TB at EU-Central locations we charge € 1.00' (the page labels it 'per hour', an apparent template glitch; price API item CLOUD_66 = €1.00). TB->GB conversion assumes 1 TB = 1,000 GB. Tiers apply to traffic above the included 20 TB."
 egress-1tb,"Internet egress, 1 TB from one server",scaleway,true,0.00,Public IPv4 and storage are extra. Per-instance bandwidth limits not captured.
@@ -57,7 +57,7 @@ egress-1tb,"Internet egress, 1 TB from one server",ovhcloud,true,0.00,"Catalog f
 egress-1tb,"Internet egress, 1 TB from one server",exoscale,true,0.00,"Price feed https://portal.exoscale.com/api/pricing/network: traffic EUR 0.02 per GiB, converted to EUR 0.0186 per GB. 1 TiB = 1,099.5 GB. Inbound traffic and traffic between Exoscale zones, instances, SOS and DBaaS is free."
 egress-10tb,"Internet egress, 10 TB from one server",aws,false,810.81,"Tiers from AWS price list API (EU (Frankfurt) -> External, usagetype EUC1-DataTransfer-Out-Bytes); first tier described as 'beyond the global free tier'. 100 GB free tier quoted on https://aws.amazon.com/ec2/pricing/on-demand/. Excl. tax."
 egress-10tb,"Internet egress, 10 TB from one server",azure,false,784.08,"Tiers apply above the 100 GB free allowance (API tier boundaries minus 100 GB). Default routing via Microsoft Premium Global Network ('Rtn Preference: MGN', 'Standard Data Transfer Out'). Tier boundaries are the API's tierMinimumUnits; the pricing page states First 100 GB / Next 10 TB / Next 40 TB / Next 100 TB / Next 350 TB (1 TB = 1,000 GB), contact sales over 500 TB. Routing preference 'Internet' is cheaper: 0.08/0.065/0.06/0.04. Pricing page: https://azure.microsoft.com/en-us/pricing/details/bandwidth/"
-egress-10tb,"Internet egress, 10 TB from one server",gcp,false,1010.32,"Premium Tier (default), destination Europe. Destination North America/Asia: 0.12/0.11/0.085; Australia, Indonesia, Korea, South America, Saudi Arabia: 0.19/0.18/0.15; Middle East/Africa: 0.15/0.13/0.11; China: 0.23/0.22/0.20. Read from the Frankfurt table embedded in the page."
+egress-10tb,"Internet egress, 10 TB from one server",gcp,false,941.35,"Premium Tier (default), destination Europe. Destination North America/Asia: 0.12/0.11/0.085; Australia, Indonesia, Korea, South America, Saudi Arabia: 0.19/0.18/0.15; Middle East/Africa: 0.15/0.13/0.11; China: 0.23/0.22/0.20. Read from the Frankfurt table embedded in the page."
 egress-10tb,"Internet egress, 10 TB from one server",upcloud,true,0.00,"No excess fees by default: above the share UpCloud may limit bandwidth to 100 Mbps for the rest of the month, or you can opt into a paid transfer model at €0.01/GB for the excess."
 egress-10tb,"Internet egress, 10 TB from one server",hetzner,true,0.00,"Page: 'For each additional TB at EU-Central locations we charge € 1.00' (the page labels it 'per hour', an apparent template glitch; price API item CLOUD_66 = €1.00). TB->GB conversion assumes 1 TB = 1,000 GB. Tiers apply to traffic above the included 20 TB."
 egress-10tb,"Internet egress, 10 TB from one server",scaleway,true,0.00,Public IPv4 and storage are extra. Per-instance bandwidth limits not captured.
@@ -89,7 +89,7 @@ postgres-2-8,"Managed PostgreSQL, 2 vCPU, 8 GB",ovhcloud,true,143.15,Essential B
 postgres-2-8,"Managed PostgreSQL, 2 vCPU, 8 GB",exoscale,true,196.08,"startup-8 (Startup, 1 node, 4 vCPU, 8 GB, 175 GB storage included)"
 stack,Example stack,aws,false,784.49,managed PostgreSQL
 stack,Example stack,azure,false,777.78,managed PostgreSQL
-stack,Example stack,gcp,false,756.26,managed PostgreSQL
+stack,Example stack,gcp,false,737.34,managed PostgreSQL
 stack,Example stack,upcloud,true,496.00,managed PostgreSQL
 stack,Example stack,hetzner,true,336.85,no managed PostgreSQL: self-run on a 2 vCPU 8 GB server
 stack,Example stack,scaleway,true,363.92,managed PostgreSQL

@@ -272,7 +272,7 @@
           "detail": "Block Storage volume"
         },
         "gcp": {
-          "monthly": 109.2,
+          "monthly": 101.7,
           "detail": "Persistent Disk Balanced (pd-balanced), zonal"
         },
         "hetzner": {
@@ -310,7 +310,7 @@
           "detail": "Simple Object Storage (SOS), Tier 1 (first 512 TiB)"
         },
         "gcp": {
-          "monthly": 20.9,
+          "monthly": 19.5,
           "detail": "Cloud Storage Standard, regional europe-west3"
         },
         "hetzner": {
@@ -348,7 +348,7 @@
           "detail": "Price feed https://portal.exoscale.com/api/pricing/network: traffic EUR 0.02 per GiB, converted to EUR 0.0186 per GB. 1 TiB = 1,099.5 GB. Inbound traffic and traffic between Exoscale zones, instances, SOS and DBaaS is free."
         },
         "gcp": {
-          "monthly": 109.2,
+          "monthly": 101.7,
           "detail": "Premium Tier (default), destination Europe. Destination North America/Asia: 0.12/0.11/0.085; Australia, Indonesia, Korea, South America, Saudi Arabia: 0.19/0.18/0.15; Middle East/Africa: 0.15/0.13/0.11; China: 0.23/0.22/0.20. Read from the Frankfurt table embedded in the page."
         },
         "hetzner": {
@@ -386,7 +386,7 @@
           "detail": "Price feed https://portal.exoscale.com/api/pricing/network: traffic EUR 0.02 per GiB, converted to EUR 0.0186 per GB. 1 TiB = 1,099.5 GB. Inbound traffic and traffic between Exoscale zones, instances, SOS and DBaaS is free."
         },
         "gcp": {
-          "monthly": 1010.32,
+          "monthly": 941.35,
           "detail": "Premium Tier (default), destination Europe. Destination North America/Asia: 0.12/0.11/0.085; Australia, Indonesia, Korea, South America, Saudi Arabia: 0.19/0.18/0.15; Middle East/Africa: 0.15/0.13/0.11; China: 0.23/0.22/0.20. Read from the Frankfurt table embedded in the page."
         },
         "hetzner": {
@@ -532,7 +532,7 @@
           "detail": "managed PostgreSQL"
         },
         "gcp": {
-          "monthly": 756.26,
+          "monthly": 737.34,
           "detail": "managed PostgreSQL"
         },
         "hetzner": {
@@ -721,13 +721,13 @@
     },
     "gcp": {
       "blockStorageGBMonth": {
-        "price": 0.1092,
+        "price": 0.1017,
         "product": "Persistent Disk Balanced (pd-balanced), zonal",
         "source": "https://cloud.google.com/compute/disks-image-pricing",
         "note": "Regional pd-balanced $0.24."
       },
       "objectStorageGBMonth": {
-        "price": 0.0209,
+        "price": 0.0195,
         "product": "Cloud Storage Standard, regional europe-west3",
         "source": "https://cloud.google.com/storage/pricing",
         "note": "The page has a second europe-west3 table at $0.0253/GiB-mo whose heading I could not attribute (likely another bucket/location type); $0.023 is the first regional table."
@@ -756,18 +756,18 @@
         "tiers": [
           {
             "fromGB": 0,
-            "toGB": 1024,
-            "perGB": 0.1092
+            "toGB": 1099.511627776,
+            "perGB": 0.1017
           },
           {
-            "fromGB": 1024,
-            "toGB": 10240,
-            "perGB": 0.1001
+            "fromGB": 1099.511627776,
+            "toGB": 10995.11627776,
+            "perGB": 0.0932
           },
           {
-            "fromGB": 10240,
+            "fromGB": 10995.11627776,
             "toGB": null,
-            "perGB": 0.0728
+            "perGB": 0.0678
           }
         ],
         "source": "https://cloud.google.com/vpc/network-pricing",

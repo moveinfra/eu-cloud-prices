@@ -186,6 +186,9 @@ func services(m map[string]any, toEUR func(float64, string) float64) *Services {
 		if !ok {
 			return nil
 		}
+		if strings.HasSuffix(field, "GBMonth") {
+			v /= perGBFactor(obj) // a price per GiB becomes a price per GB
+		}
 		return &Unit{Price: round(toEUR(v, str(obj, "currency")), 4), Source: str(obj, "source"), Note: str(obj, "note"),
 			Product: firstNonEmpty(str(obj, "product"), str(obj, "plan"), str(obj, "tier"))}
 	}
@@ -198,13 +201,15 @@ func services(m map[string]any, toEUR func(float64, string) float64) *Services {
 	}
 	if e, ok := m["egress"].(map[string]any); ok {
 		cur := str(e, "currency")
-		eg := &Egress{FreeGB: num(e["freeGBPerMonth"]), Source: str(e, "source"), Note: str(e, "note"),
+		f := perGBFactor(e) // tiers and allowances in GiB become GB
+		eg := &Egress{FreeGB: num(e["freeGBPerMonth"]) * f, Source: str(e, "source"), Note: str(e, "note"),
 			PerServer: strings.Contains(lower(str(e, "freeScope")), "server")}
 		tiers, _ := e["tiers"].([]any)
 		for _, t := range tiers {
 			tm, _ := t.(map[string]any)
-			tier := Tier{FromGB: num(tm["fromGB"]), PerGB: round(toEUR(num(tm["perGB"]), cur), 4)}
+			tier := Tier{FromGB: num(tm["fromGB"]) * f, PerGB: round(toEUR(num(tm["perGB"])/f, cur), 4)}
 			if to, ok := tm["toGB"].(float64); ok {
+				to *= f
 				tier.ToGB = &to
 			}
 			eg.Tiers = append(eg.Tiers, tier)
@@ -496,4 +501,16 @@ func fetchedRange(providers []Provider, fallback string) string {
 		return lo
 	}
 	return lo + " to " + hi
+}
+
+// gibPerGB is the size of a GiB in GB.
+const gibPerGB = 1.073741824
+
+// perGBFactor is 1.073741824 for a price list whose "unit" is GiB (Google Cloud bills storage and traffic per GiB),
+// else 1. The index compares everything per GB (1 TB = 1,000 GB).
+func perGBFactor(obj map[string]any) float64 {
+	if str(obj, "unit") == "GiB" {
+		return gibPerGB
+	}
+	return 1
 }
