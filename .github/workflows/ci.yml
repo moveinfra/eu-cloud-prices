@@ -25,8 +25,8 @@ jobs:
               for k, v in items.items():
                   if isinstance(v, dict) and any(isinstance(x, (int, float)) for x in v.values()) and not v.get("source"):
                       errors.append(f"manual.json {p}.{k}: number without source")
-          if len(d["providers"]) != 7:
-              errors.append("expected 7 providers")
+          if len(d["providers"]) != 8:
+              errors.append("expected 8 providers")
           print("\n".join(errors) or "data OK")
           sys.exit(1 if errors else 0)
           PY
