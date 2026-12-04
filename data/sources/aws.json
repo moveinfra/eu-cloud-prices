@@ -2,7 +2,7 @@
   "provider": "aws",
   "region": "eu-central-1",
   "currency": "USD",
-  "generated": "2026-11-21",
+  "generated": "2026-12-04",
   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/eu-central-1/index.json",
   "servers": [
     {
