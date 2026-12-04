@@ -2,9 +2,9 @@
   "provider": "gcp",
   "region": "europe-west3",
   "currency": "USD",
-  "generated": "2026-11-21",
+  "generated": "2026-12-04",
   "source": "https://raw.githubusercontent.com/Cyclenerd/google-cloud-pricing-cost-calculator/master/pricing.yml",
-  "note": "Generated from the Google Cloud Billing Catalog API by github.com/Cyclenerd/google-cloud-pricing-cost-calculator on Thu Nov 19 12:12:14 2026.",
+  "note": "Generated from the Google Cloud Billing Catalog API by github.com/Cyclenerd/google-cloud-pricing-cost-calculator on Fri Dec  4 04:50:51 2026.",
   "servers": [
     {
       "name": "f1-micro",

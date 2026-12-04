@@ -12,22 +12,22 @@ Scaleway, OVHcloud and Exoscale**, in euros, refreshed every month from the prov
 ## The index
 
 <!-- prices:start -->
-_EUR per month, excluding VAT. Server prices fetched 2026-11-21 to 2026-12-01, other prices checked 2026-10-28, USD at 1.0990 per EUR (ECB, 2026-11-20). Lowest in bold._
+_EUR per month, excluding VAT. Server prices fetched 2026-11-21 to 2026-12-04, other prices checked 2026-10-28, USD at 1.0827 per EUR (ECB, 2026-12-03). Lowest in bold._
 
 | | AWS | Azure | Google Cloud | UpCloud 🇪🇺 | Hetzner 🇪🇺 | Scaleway 🇪🇺 | OVHcloud 🇪🇺 | Exoscale 🇪🇺 | 
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
-| Server, 2 vCPU, 8 GB | €68.74 | €68.18 | €57.34 | €38.00 | €42.99 | €40.95 | **€37.38** | €68.13 | 
-| Server, 4 vCPU, 16 GB | €138 | €136 | €115 | €92.00 | €85.99 | **€67.76** | €74.68 | €136 | 
-| Server, 8 vCPU, 32 GB | €275 | €273 | €229 | €192 | **€138** | €139 | €149 | €273 | 
-| Server, 16 vCPU, 64 GB | €550 | €545 | €459 | €384 | **€276** | €280 | €299 | €681 | 
-| Block storage, 1 TB SSD | €86.60 | €86.40 | €102 | €220 | **€44.00** | €94.90 | €86.00 | €95.20 | 
-| Object storage, 1 TB | €22.30 | €17.80 | €19.50 | €20.00 | **€6.40** | €16.10 | €14.00 | €18.70 | 
-| Internet egress, 1 TB from one server | €73.71 | €71.28 | €102 | **included** | **included** | **included** | **included** | **included** | 
-| Internet egress, 10 TB from one server | €811 | €784 | €941 | **included** | **included** | **included** | **included** | €166 | 
-| Managed load balancer | €17.93 | €16.61 | €16.61 | €30.00 | €7.49 | €16.79 | **€6.00** | €25.35 | 
-| Managed Kubernetes control plane | €66.42 | €66.42 | €66.42 | €60.00 | – | €80.30 | €65.70 | **€40.15** | 
-| Managed PostgreSQL, 2 vCPU, 8 GB | €133 | €141 | €111 | **€60.00** | – | €80.30 | €143 | €196 | 
-| **Example stack**¹ | €784 | €778 | €737 | €496 | **€337** | €364 | €430 | €697 | 
+| Server, 2 vCPU, 8 GB | €69.78 | €69.20 | €58.21 | €38.00 | €42.99 | €40.95 | **€37.38** | €68.13 | 
+| Server, 4 vCPU, 16 GB | €140 | €138 | €116 | €92.00 | €85.99 | **€67.76** | €74.68 | €136 | 
+| Server, 8 vCPU, 32 GB | €279 | €277 | €233 | €192 | **€138** | €139 | €149 | €273 | 
+| Server, 16 vCPU, 64 GB | €558 | €554 | €466 | €384 | **€276** | €280 | €299 | €681 | 
+| Block storage, 1 TB SSD | €87.90 | €87.70 | €103 | €220 | **€44.00** | €94.90 | €86.00 | €95.20 | 
+| Object storage, 1 TB | €22.60 | €18.10 | €19.80 | €20.00 | **€6.40** | €16.10 | €14.00 | €18.70 | 
+| Internet egress, 1 TB from one server | €74.79 | €72.36 | €103 | **included** | **included** | **included** | **included** | **included** | 
+| Internet egress, 10 TB from one server | €823 | €796 | €955 | **included** | **included** | **included** | **included** | €166 | 
+| Managed load balancer | €18.20 | €16.86 | €16.86 | €30.00 | €7.49 | €16.79 | **€6.00** | €25.35 | 
+| Managed Kubernetes control plane | €67.42 | €67.42 | €67.42 | €60.00 | – | €80.30 | €65.70 | **€40.15** | 
+| Managed PostgreSQL, 2 vCPU, 8 GB | €135 | €143 | €112 | **€60.00** | – | €80.30 | €143 | €196 | 
+| **Example stack**¹ | €796 | €790 | €748 | €496 | **€337** | €364 | €430 | €697 | 
 
 ¹ 3 servers with 4 vCPU and 16 GB, 500 GB block storage, 1 TB object storage, 2 TB internet egress, one load balancer and managed PostgreSQL with 2 vCPU and 8 GB. Where a provider has no managed PostgreSQL, the stack runs it on one more server.
 

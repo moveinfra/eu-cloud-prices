@@ -2,7 +2,7 @@
   "provider": "exoscale",
   "region": "de-fra-1",
   "currency": "EUR",
-  "generated": "2026-12-01",
+  "generated": "2026-12-04",
   "source": "https://portal.exoscale.com/api/pricing/opencompute",
   "note": "Hourly price x 730. Each instance includes a public IPv4 address and 1 TiB of outbound traffic a month.",
   "servers": [
