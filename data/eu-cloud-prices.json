@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-17",
   "currency": "EUR",
   "license": "CC BY 4.0, MoveInfra (https://moveinfra.eu/)",
   "fx": {
@@ -264,7 +264,7 @@
           "detail": "EBS gp3"
         },
         "azure": {
-          "monthly": 86.4,
+          "monthly": 80.4,
           "detail": "Premium SSD v2 (Premium LRS provisioned capacity)"
         },
         "exoscale": {
@@ -314,7 +314,7 @@
           "detail": "Cloud Storage Standard, regional europe-west3"
         },
         "hetzner": {
-          "monthly": 6.4,
+          "monthly": 6.49,
           "detail": "Object Storage"
         },
         "ovhcloud": {
@@ -524,7 +524,7 @@
           "detail": "managed PostgreSQL"
         },
         "azure": {
-          "monthly": 777.78,
+          "monthly": 774.78,
           "detail": "managed PostgreSQL"
         },
         "exoscale": {
@@ -536,7 +536,7 @@
           "detail": "managed PostgreSQL"
         },
         "hetzner": {
-          "monthly": 336.85,
+          "monthly": 336.94,
           "detail": "no managed PostgreSQL: self-run on a 2 vCPU 8 GB server"
         },
         "ovhcloud": {
@@ -617,7 +617,7 @@
     },
     "azure": {
       "blockStorageGBMonth": {
-        "price": 0.0864,
+        "price": 0.0804,
         "product": "Premium SSD v2 (Premium LRS provisioned capacity)",
         "source": "https://prices.azure.com/api/retail/prices?$filter=armRegionName eq 'germanywestcentral' and contains(productName,'Premium SSD v2')",
         "note": "Computed 0.00013/GiB-h x 730. Baseline 3,000 IOPS and 125 MBps free; extra IOPS/throughput billed separately."
@@ -783,6 +783,7 @@
       },
       "objectStorageGBMonth": {
         "price": 0.0064,
+        "minimumMonthly": 6.49,
         "product": "Object Storage",
         "source": "https://www.hetzner.com/storage/object-storage/",
         "note": "Base billed €0.0104/h capped at €6.49/mo while at least one bucket exists. Overage €0.0087 per TB-hour; perGBMonth derived as x730/1000."
@@ -895,6 +896,7 @@
       },
       "objectStorageGBMonth": {
         "price": 0.02,
+        "minimumMonthly": 5,
         "product": "Managed Object Storage",
         "source": "https://upcloud.com/pricing/",
         "note": "€5/mo per 250 GB (transfer included), +€5/mo for each 250 GB upscale; perGBMonth is derived (5/250). Monthly prices are estimates based on a 30-day month."
@@ -28761,14 +28763,6 @@
         "arch": "arm"
       },
       {
-        "name": "POP2-2C-8G-WIN",
-        "vcpu": 2,
-        "memoryGiB": 8,
-        "monthly": 133.08,
-        "category": "general",
-        "arch": "x86"
-      },
-      {
         "name": "GP1-S",
         "vcpu": 8,
         "memoryGiB": 32,
@@ -28953,14 +28947,6 @@
         "arch": "x86"
       },
       {
-        "name": "POP2-4C-16G-WIN",
-        "vcpu": 4,
-        "memoryGiB": 16,
-        "monthly": 265.5,
-        "category": "general",
-        "arch": "x86"
-      },
-      {
         "name": "GP1-M",
         "vcpu": 16,
         "memoryGiB": 64,
@@ -29105,14 +29091,6 @@
         "arch": "x86"
       },
       {
-        "name": "POP2-8C-32G-WIN",
-        "vcpu": 8,
-        "memoryGiB": 32,
-        "monthly": 528.01,
-        "category": "general",
-        "arch": "x86"
-      },
-      {
         "name": "POP2-HN-10",
         "vcpu": 4,
         "memoryGiB": 8,
@@ -29241,14 +29219,6 @@
         "arch": "x86"
       },
       {
-        "name": "POP2-16C-64G-WIN",
-        "vcpu": 16,
-        "memoryGiB": 64,
-        "monthly": 1063.39,
-        "category": "general",
-        "arch": "x86"
-      },
-      {
         "name": "STANDARD2-A48C-192G",
         "vcpu": 48,
         "memoryGiB": 192,
@@ -29358,14 +29328,6 @@
         "memoryGiB": 192,
         "monthly": 2039.62,
         "category": "compute",
-        "arch": "x86"
-      },
-      {
-        "name": "POP2-32C-128G-WIN",
-        "vcpu": 32,
-        "memoryGiB": 128,
-        "monthly": 2126.71,
-        "category": "general",
         "arch": "x86"
       },
       {

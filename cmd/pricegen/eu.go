@@ -167,7 +167,7 @@ func fetchScaleway() (*Source, error) {
 		}
 		for name, s := range resp.Servers {
 			h := hourly[name]
-			if s.GPU > 0 || s.EndOfService || h <= 0 {
+			if s.GPU > 0 || s.EndOfService || h <= 0 || strings.HasSuffix(name, "-WIN") { // Linux servers only
 				continue
 			}
 			arch := "x86"

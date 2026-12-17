@@ -37,6 +37,7 @@ var providerInfo = []Provider{
 // Unit is a single unit price in EUR with where it came from.
 type Unit struct {
 	Price   float64 `json:"price"`
+	Minimum float64 `json:"minimumMonthly,omitempty"` // the least a customer pays, whatever the volume
 	Product string  `json:"product,omitempty"`
 	Source  string  `json:"source"`
 	Note    string  `json:"note,omitempty"`
@@ -189,7 +190,7 @@ func services(m map[string]any, toEUR func(float64, string) float64) *Services {
 		if strings.HasSuffix(field, "GBMonth") {
 			v /= perGBFactor(obj) // a price per GiB becomes a price per GB
 		}
-		return &Unit{Price: round(toEUR(v, str(obj, "currency")), 4), Source: str(obj, "source"), Note: str(obj, "note"),
+		return &Unit{Price: round(toEUR(v, str(obj, "currency")), 4), Minimum: round(toEUR(num(obj["minimumMonthly"]), str(obj, "currency")), 2), Source: str(obj, "source"), Note: str(obj, "note"),
 			Product: firstNonEmpty(str(obj, "product"), str(obj, "plan"), str(obj, "tier"))}
 	}
 	s := &Services{
@@ -276,7 +277,7 @@ func baskets(idx *Index) []Basket {
 	times := func(get func(*Services) *Unit, n float64) func(string) *Price {
 		return func(p string) *Price {
 			if u := get(idx.Services[p]); u != nil {
-				return &Price{Monthly: round(u.Price*n, 2), Detail: u.Product}
+				return &Price{Monthly: round(max(u.Price*n, u.Minimum), 2), Detail: u.Product}
 			}
 			return nil
 		}

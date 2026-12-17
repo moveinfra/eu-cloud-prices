@@ -32,7 +32,7 @@ server-16-64,"Server, 16 vCPU, 64 GB",scaleway,true,279.97,GP1-M
 server-16-64,"Server, 16 vCPU, 64 GB",ovhcloud,true,298.72,b3-64
 server-16-64,"Server, 16 vCPU, 64 GB",exoscale,true,681.33,cpu.mega
 block-1tb,"Block storage, 1 TB SSD",aws,false,86.60,EBS gp3
-block-1tb,"Block storage, 1 TB SSD",azure,false,86.40,Premium SSD v2 (Premium LRS provisioned capacity)
+block-1tb,"Block storage, 1 TB SSD",azure,false,80.40,Premium SSD v2 (Premium LRS provisioned capacity)
 block-1tb,"Block storage, 1 TB SSD",gcp,false,101.70,"Persistent Disk Balanced (pd-balanced), zonal"
 block-1tb,"Block storage, 1 TB SSD",upcloud,true,220.00,MaxIOPS
 block-1tb,"Block storage, 1 TB SSD",hetzner,true,44.00,Volumes
@@ -43,7 +43,7 @@ object-1tb,"Object storage, 1 TB",aws,false,22.30,S3 Standard
 object-1tb,"Object storage, 1 TB",azure,false,17.80,"Blob Storage, General Block Blob v2, Hot LRS"
 object-1tb,"Object storage, 1 TB",gcp,false,19.50,"Cloud Storage Standard, regional europe-west3"
 object-1tb,"Object storage, 1 TB",upcloud,true,20.00,Managed Object Storage
-object-1tb,"Object storage, 1 TB",hetzner,true,6.40,Object Storage
+object-1tb,"Object storage, 1 TB",hetzner,true,6.49,Object Storage
 object-1tb,"Object storage, 1 TB",scaleway,true,16.10,Object Storage Standard Multi-AZ
 object-1tb,"Object storage, 1 TB",ovhcloud,true,14.00,"Object Storage Standard (S3 API), 3-AZ"
 object-1tb,"Object storage, 1 TB",exoscale,true,18.70,"Simple Object Storage (SOS), Tier 1 (first 512 TiB)"
@@ -88,10 +88,10 @@ postgres-2-8,"Managed PostgreSQL, 2 vCPU, 8 GB",scaleway,true,80.30,DB-PRO2-XXS
 postgres-2-8,"Managed PostgreSQL, 2 vCPU, 8 GB",ovhcloud,true,143.15,Essential B3-8
 postgres-2-8,"Managed PostgreSQL, 2 vCPU, 8 GB",exoscale,true,196.08,"startup-8 (Startup, 1 node, 4 vCPU, 8 GB, 175 GB storage included)"
 stack,Example stack,aws,false,784.49,managed PostgreSQL
-stack,Example stack,azure,false,777.78,managed PostgreSQL
+stack,Example stack,azure,false,774.78,managed PostgreSQL
 stack,Example stack,gcp,false,737.34,managed PostgreSQL
 stack,Example stack,upcloud,true,496.00,managed PostgreSQL
-stack,Example stack,hetzner,true,336.85,no managed PostgreSQL: self-run on a 2 vCPU 8 GB server
+stack,Example stack,hetzner,true,336.94,no managed PostgreSQL: self-run on a 2 vCPU 8 GB server
 stack,Example stack,scaleway,true,363.92,managed PostgreSQL
 stack,Example stack,ovhcloud,true,430.19,managed PostgreSQL
 stack,Example stack,exoscale,true,696.54,managed PostgreSQL

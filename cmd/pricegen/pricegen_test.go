@@ -128,3 +128,20 @@ func TestExoscaleCategory(t *testing.T) {
 		t.Error("GPU families must be left out")
 	}
 }
+
+func TestUnitsAndMinimum(t *testing.T) {
+	eur := func(v float64, _ string) float64 { return v }
+	s := services(map[string]any{
+		"blockStorage":  map[string]any{"unit": "GiB", "perGBMonth": 0.1073741824},
+		"objectStorage": map[string]any{"perGBMonth": 0.00635, "minimumMonthly": 6.49},
+	}, eur)
+	if s.BlockStorageGBMonth.Price != 0.1 {
+		t.Errorf("a price per GiB became %v per GB, want 0.1", s.BlockStorageGBMonth.Price)
+	}
+	idx := &Index{Providers: []Provider{{ID: "p"}}, Services: map[string]*Services{"p": s}}
+	for _, b := range baskets(idx) {
+		if b.ID == "object-1tb" && b.Prices["p"].Monthly != 6.49 {
+			t.Errorf("1 TB of object storage costs %v, below the minimum of 6.49", b.Prices["p"].Monthly)
+		}
+	}
+}

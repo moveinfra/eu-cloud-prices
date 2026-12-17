@@ -350,14 +350,6 @@
       "arch": "arm"
     },
     {
-      "name": "POP2-2C-8G-WIN",
-      "vcpu": 2,
-      "memoryGiB": 8,
-      "monthly": 133.08,
-      "category": "general",
-      "arch": "x86"
-    },
-    {
       "name": "GP1-S",
       "vcpu": 8,
       "memoryGiB": 32,
@@ -542,14 +534,6 @@
       "arch": "x86"
     },
     {
-      "name": "POP2-4C-16G-WIN",
-      "vcpu": 4,
-      "memoryGiB": 16,
-      "monthly": 265.5,
-      "category": "general",
-      "arch": "x86"
-    },
-    {
       "name": "GP1-M",
       "vcpu": 16,
       "memoryGiB": 64,
@@ -694,14 +678,6 @@
       "arch": "x86"
     },
     {
-      "name": "POP2-8C-32G-WIN",
-      "vcpu": 8,
-      "memoryGiB": 32,
-      "monthly": 528.01,
-      "category": "general",
-      "arch": "x86"
-    },
-    {
       "name": "POP2-HN-10",
       "vcpu": 4,
       "memoryGiB": 8,
@@ -830,14 +806,6 @@
       "arch": "x86"
     },
     {
-      "name": "POP2-16C-64G-WIN",
-      "vcpu": 16,
-      "memoryGiB": 64,
-      "monthly": 1063.39,
-      "category": "general",
-      "arch": "x86"
-    },
-    {
       "name": "STANDARD2-A48C-192G",
       "vcpu": 48,
       "memoryGiB": 192,
@@ -947,14 +915,6 @@
       "memoryGiB": 192,
       "monthly": 2039.62,
       "category": "compute",
-      "arch": "x86"
-    },
-    {
-      "name": "POP2-32C-128G-WIN",
-      "vcpu": 32,
-      "memoryGiB": 128,
-      "monthly": 2126.71,
-      "category": "general",
       "arch": "x86"
     },
     {
