@@ -15,6 +15,7 @@ type Provider struct {
 	ID       string `json:"id"`
 	Name     string `json:"name"`
 	EUOwned  bool   `json:"euOwned"`
+	European bool   `json:"european"` // headquartered in Europe: the EU-owned clouds and Swiss-based Exoscale
 	Region   string `json:"region"`
 	Location string `json:"location"`
 	Currency string `json:"sourceCurrency"`
@@ -27,11 +28,11 @@ var providerInfo = []Provider{
 	{ID: "aws", Name: "AWS", Location: "Frankfurt"},
 	{ID: "azure", Name: "Azure", Location: "Frankfurt (Germany West Central)"},
 	{ID: "gcp", Name: "Google Cloud", Location: "Frankfurt"},
-	{ID: "upcloud", Name: "UpCloud", EUOwned: true, Location: "Frankfurt"},
-	{ID: "hetzner", Name: "Hetzner", EUOwned: true, Location: "Falkenstein"},
-	{ID: "scaleway", Name: "Scaleway", EUOwned: true, Location: "Paris"},
-	{ID: "ovhcloud", Name: "OVHcloud", EUOwned: true, Location: "Europe"},
-	{ID: "exoscale", Name: "Exoscale", EUOwned: true, Location: "Frankfurt"},
+	{ID: "upcloud", Name: "UpCloud", EUOwned: true, European: true, Location: "Frankfurt"},
+	{ID: "hetzner", Name: "Hetzner", EUOwned: true, European: true, Location: "Falkenstein"},
+	{ID: "scaleway", Name: "Scaleway", EUOwned: true, European: true, Location: "Paris"},
+	{ID: "ovhcloud", Name: "OVHcloud", EUOwned: true, European: true, Location: "Europe"},
+	{ID: "exoscale", Name: "Exoscale", European: true, Location: "Frankfurt"},
 }
 
 // Unit is a single unit price in EUR with where it came from.
@@ -96,10 +97,10 @@ type Index struct {
 }
 
 var method = []string{
-	"Prices are list prices in EUR per month, excluding VAT, without discounts, commitments or free tiers unless stated.",
+	"Prices are list prices in EUR per month, excluding VAT, without discounts or commitments. Internet traffic includes each provider's monthly free allowance.",
 	"A month is 730 hours, or the provider's monthly cap when it bills less (UpCloud 672 hours).",
 	"USD prices are converted at the ECB reference rate of the date shown.",
-	"Server baskets pick the cheapest x86 server with at least the stated vCPU and memory from general-purpose, compute- or memory-optimised ranges. Shared-core and burstable servers are excluded; vCPUs are compared one to one.",
+	"Server baskets pick the cheapest x86 server with at least the stated vCPU and memory from general-purpose, compute- or memory-optimised ranges. Servers the provider sells with shared or burstable vCPUs are excluded; vCPUs are compared one to one.",
 	"Server lists come from each provider's price API. Other unit prices come from data/manual.json, each with the page it was taken from.",
 }
 
@@ -369,6 +370,8 @@ func writeReadme(idx *Index, checked string) error {
 		name := p.Name
 		if p.EUOwned {
 			name += " 🇪🇺"
+		} else if p.European {
+			name += " 🇨🇭"
 		}
 		b.WriteString(name + " | ")
 	}
@@ -506,7 +509,7 @@ func fetchedRange(providers []Provider, fallback string) string {
 // gibPerGB is the size of a GiB in GB.
 const gibPerGB = 1.073741824
 
-// perGBFactor is 1.073741824 for a price list whose "unit" is GiB (Google Cloud bills storage and traffic per GiB),
+// perGBFactor is 1.073741824 for a price list whose "unit" is GiB (Google Cloud bills storage and traffic per GiB, AWS and Azure bill storage per GiB),
 // else 1. The index compares everything per GB (1 TB = 1,000 GB).
 func perGBFactor(obj map[string]any) float64 {
 	if str(obj, "unit") == "GiB" {

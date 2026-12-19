@@ -134,6 +134,7 @@ func fetchScaleway() (*Source, error) {
 	const catalog = "https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products"
 
 	hourly := map[string]float64{} // server name -> EUR per hour
+	shared := map[string]bool{}    // server name -> Scaleway sells it with shared vCPUs
 	for page := 1; ; page++ {
 		var resp struct {
 			Products []scalewayProduct `json:"products"`
@@ -144,6 +145,7 @@ func fetchScaleway() (*Source, error) {
 		for _, p := range resp.Products {
 			if h, ok := p.hourlyIn(zone); ok {
 				hourly[p.Product] = h
+				shared[p.Product] = p.Properties.Hardware.CPU.Shared
 			}
 		}
 		if len(resp.Products) < 100 {
@@ -174,8 +176,12 @@ func fetchScaleway() (*Source, error) {
 			if s.Arch == "arm64" {
 				arch = "arm"
 			}
+			cat := scalewayCategory(name)
+			if shared[name] {
+				cat = "shared" // PRO2 and GP1 too: the catalogue marks their vCPUs as shared
+			}
 			src.Servers = append(src.Servers, Server{Name: name, VCPU: s.NCPUs, MemoryGiB: s.RAM / (1 << 30),
-				Monthly: round(h*scalewayHoursPerMonth, 2), Category: scalewayCategory(name), Arch: arch})
+				Monthly: round(h*scalewayHoursPerMonth, 2), Category: cat, Arch: arch})
 		}
 		if len(resp.Servers) < 100 {
 			break
@@ -200,6 +206,13 @@ type scalewayProduct struct {
 			Nanos float64 `json:"nanos"`
 		} `json:"retail_price"`
 	} `json:"price"`
+	Properties struct {
+		Hardware struct {
+			CPU struct {
+				Shared bool `json:"shared"`
+			} `json:"cpu"`
+		} `json:"hardware"`
+	} `json:"properties"`
 	Unit struct {
 		Unit string `json:"unit"`
 	} `json:"unit_of_measure"`

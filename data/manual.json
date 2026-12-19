@@ -43,6 +43,7 @@
       "objectStorage": {
         "product": "S3 Standard",
         "currency": "USD",
+        "unit": "GiB",
         "perGBMonth": 0.0245,
         "tiers": [
           {
@@ -68,6 +69,7 @@
       "blockStorage": {
         "product": "EBS gp3",
         "currency": "USD",
+        "unit": "GiB",
         "perGBMonth": 0.0952,
         "source": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ebs.json",
         "note": "'Storage General Purpose gp3 GB Mo', EU (Frankfurt). Extra IOPS $0.006/IOPS-mo and throughput $48.7424/GiBps-mo above baseline."
@@ -158,6 +160,7 @@
       "objectStorage": {
         "product": "Blob Storage, General Block Blob v2, Hot LRS",
         "currency": "USD",
+        "unit": "GiB",
         "perGBMonth": 0.0196,
         "tiers": [
           {
@@ -182,6 +185,7 @@
       "blockStorage": {
         "product": "Premium SSD v2 (Premium LRS provisioned capacity)",
         "currency": "USD",
+        "unit": "GiB",
         "perGBMonth": 0.0949,
         "perGiBHour": 0.00013,
         "source": "https://prices.azure.com/api/retail/prices?$filter=armRegionName eq 'germanywestcentral' and contains(productName,'Premium SSD v2')",
@@ -384,18 +388,19 @@
         "currency": "EUR",
         "perGBMonth": 0.22,
         "source": "https://upcloud.com/pricing/",
-        "note": "Standard tier €0.085/GB/mo, Archive €0.056. Page announces price changes for Standard and Archive Block Storage effective November 16th."
+        "note": "Checked 2026-12-19 in the price API (de-fra1): MaxIOPS agrees with the page's €0.22 within rounding; Standard tier €0.115/GB/mo and Archive €0.10 since 16 November 2026."
       },
       "managedPostgres": {
         "plan": "rdb.standard.2CPU-8GB (Standard, 1 node)",
         "vcpu": 2,
         "memoryGB": 8,
-        "monthly": 60.0,
+        "monthly": 59.0,
         "currency": "EUR",
-        "storagePerGBMonth": 0.1,
-        "storageProduct": "Additional storage, MaxIOPS",
-        "source": "https://upcloud.com/pricing/",
-        "note": "Identifier from https://upcloud.com/docs/products/managed-postgresql/configurations/ (storage selectable 10-2,500 GiB). Whether any storage is included in €60 is not stated. 15-day PITR backups included. Monthly = 30-day estimate. Excl. local taxes."
+        "storagePerGBMonth": 0.324,
+        "storageProduct": "MaxIOPS database storage, billed separately",
+        "source": "https://api.upcloud.com/1.3/price",
+        "note": "Compute only: rdb.standard.2CPU-8GB at €0.081944/h x 720 h, checked 2026-12-19 in the price API (de-fra1). Storage is a separate line: €0.00045/GB/h. Excl. local taxes.",
+        "hourly": 0.081944
       },
       "loadBalancer": {
         "product": "Managed Load Balancer Production S (2 nodes, 50,000 sessions/node)",
@@ -444,18 +449,18 @@
         "currency": "EUR",
         "baseMonthly": 6.49,
         "baseIncludes": "1 TB storage (up to 744 TB-hours) and 1 TB egress",
-        "perGBMonth": 0.00635,
+        "perGBMonth": 0.00649,
         "perTBHour": 0.0087,
         "minimumMonthly": 6.49,
         "source": "https://www.hetzner.com/storage/object-storage/",
-        "note": "Base billed €0.0104/h capped at €6.49/mo while at least one bucket exists. Overage €0.0087 per TB-hour; perGBMonth derived as x730/1000."
+        "note": "Base price €6.49/mo while at least one bucket exists, 1 TB included; perGBMonth is that base price for 1 TB. Overage €0.0087 per TB-hour."
       },
       "blockStorage": {
         "product": "Volumes",
         "currency": "EUR",
-        "perGBMonth": 0.044,
+        "perGBMonth": 0.0572,
         "source": "https://www.hetzner.com/cloud/block-storage/",
-        "note": "Page: '€ 0.044, excl. VAT GB / per month', billed hourly."
+        "note": "Page on 2026-12-19: '€ 0.0572, excl. VAT GB / per month', billed hourly."
       },
       "managedPostgres": null,
       "managedPostgresNote": "Hetzner Cloud has no managed PostgreSQL service.",
@@ -754,7 +759,7 @@
         "storagePerGBMonth": 0.0993,
         "storageProduct": "Block Storage 5K",
         "source": "https://www.scaleway.com/en/pricing/managed-databases/",
-        "note": "Production Optimized DB-POP2-2C-8G €0.1434/h (~€104.68/mo). Backups €0.03/GB-mo."
+        "note": "Shared-vCPU plan, storage billed separately. Production Optimized DB-POP2-2C-8G €0.1434/h (~€104.68/mo). Backups €0.03/GB-mo."
       },
       "loadBalancer": {
         "product": "LB-S",
@@ -826,7 +831,7 @@
         "note": "volume.high-speed.monthly.postpaid; high-speed-gen2 same price."
       },
       "managedPostgres": {
-        "plan": "Essential B3-8",
+        "plan": "Discovery B3-8 (160 GB storage included)",
         "engine": "Public Cloud Databases for PostgreSQL, 1 node",
         "vcpu": 2,
         "memoryGB": 8,
@@ -835,7 +840,7 @@
         "currency": "EUR",
         "storageIncludedGB": 160,
         "storagePerGBMonth": 0.25,
-        "storageProduct": "additional storage (Essential)",
+        "storageProduct": "additional storage (Discovery)",
         "source": "https://eu.api.ovh.com/v1/order/catalog/public/cloud?ovhSubsidiary=DE",
         "note": "Monthly from catalog plan databases.postgresql-essential-b3-8.month.consumption (= 0.1961 x 730). 160 GB included, max 800. Note: storage is included, unlike the hyperscaler figures. Production B3-8 (2 nodes) €162.79/mo."
       },
