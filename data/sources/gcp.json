@@ -2,9 +2,9 @@
   "provider": "gcp",
   "region": "europe-west3",
   "currency": "USD",
-  "generated": "2026-11-21",
+  "generated": "2026-12-19",
   "source": "https://raw.githubusercontent.com/Cyclenerd/google-cloud-pricing-cost-calculator/master/pricing.yml",
-  "note": "Generated from the Google Cloud Billing Catalog API by github.com/Cyclenerd/google-cloud-pricing-cost-calculator on Thu Nov 19 12:12:14 2026.",
+  "note": "Generated from the Google Cloud Billing Catalog API by github.com/Cyclenerd/google-cloud-pricing-cost-calculator on Thu Dec 17 10:37:03 2026.",
   "servers": [
     {
       "name": "f1-micro",
@@ -567,6 +567,14 @@
       "arch": "x86"
     },
     {
+      "name": "m4-hypermem-2",
+      "vcpu": 2,
+      "memoryGiB": 31,
+      "monthly": 148.32,
+      "category": "memory",
+      "arch": "x86"
+    },
+    {
       "name": "c4a-standard-4",
       "vcpu": 4,
       "memoryGiB": 16,
@@ -919,6 +927,14 @@
       "arch": "x86"
     },
     {
+      "name": "m4n-hypermem-2",
+      "vcpu": 2,
+      "memoryGiB": 31,
+      "monthly": 276.35,
+      "category": "memory",
+      "arch": "x86"
+    },
+    {
       "name": "c2d-highcpu-8",
       "vcpu": 8,
       "memoryGiB": 16,
@@ -963,6 +979,14 @@
       "vcpu": 4,
       "memoryGiB": 31,
       "monthly": 295.35,
+      "category": "memory",
+      "arch": "x86"
+    },
+    {
+      "name": "m4-hypermem-4",
+      "vcpu": 4,
+      "memoryGiB": 62,
+      "monthly": 296.64,
       "category": "memory",
       "arch": "x86"
     },
@@ -1367,6 +1391,14 @@
       "arch": "x86"
     },
     {
+      "name": "m4n-hypermem-4",
+      "vcpu": 4,
+      "memoryGiB": 62,
+      "monthly": 552.7,
+      "category": "memory",
+      "arch": "x86"
+    },
+    {
       "name": "c2d-highcpu-16",
       "vcpu": 16,
       "memoryGiB": 32,
@@ -1404,6 +1436,14 @@
       "memoryGiB": 32,
       "monthly": 586.11,
       "category": "compute",
+      "arch": "x86"
+    },
+    {
+      "name": "m4-hypermem-8",
+      "vcpu": 8,
+      "memoryGiB": 124,
+      "monthly": 593.28,
+      "category": "memory",
       "arch": "x86"
     },
     {
@@ -1852,6 +1892,14 @@
       "memoryGiB": 88,
       "monthly": 1099.16,
       "category": "compute",
+      "arch": "x86"
+    },
+    {
+      "name": "m4n-hypermem-8",
+      "vcpu": 8,
+      "memoryGiB": 124,
+      "monthly": 1105.41,
+      "category": "memory",
       "arch": "x86"
     },
     {
@@ -4183,6 +4231,14 @@
       "arch": "x86"
     },
     {
+      "name": "m4n-megamem-224",
+      "vcpu": 224,
+      "memoryGiB": 2976,
+      "monthly": 27436.65,
+      "category": "memory",
+      "arch": "x86"
+    },
+    {
       "name": "m2-megamem-416",
       "vcpu": 416,
       "memoryGiB": 5888,
@@ -4228,6 +4284,14 @@
       "memoryGiB": 1360,
       "monthly": 48415.63,
       "category": "other",
+      "arch": "x86"
+    },
+    {
+      "name": "m4n-ultramem-224",
+      "vcpu": 224,
+      "memoryGiB": 5952,
+      "monthly": 48524.91,
+      "category": "memory",
       "arch": "x86"
     },
     {

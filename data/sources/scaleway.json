@@ -2,7 +2,7 @@
   "provider": "scaleway",
   "region": "fr-par-1",
   "currency": "EUR",
-  "generated": "2026-11-21",
+  "generated": "2026-12-19",
   "source": "https://api.scaleway.com/product-catalog/v2alpha1/public-catalog/products?product_types=instance",
   "servers": [
     {
@@ -106,7 +106,7 @@
       "vcpu": 2,
       "memoryGiB": 8,
       "monthly": 40.95,
-      "category": "general",
+      "category": "shared",
       "arch": "x86"
     },
     {
@@ -194,7 +194,7 @@
       "vcpu": 4,
       "memoryGiB": 16,
       "monthly": 67.76,
-      "category": "general",
+      "category": "shared",
       "arch": "x86"
     },
     {
@@ -226,7 +226,7 @@
       "vcpu": 4,
       "memoryGiB": 16,
       "monthly": 81.91,
-      "category": "general",
+      "category": "shared",
       "arch": "x86"
     },
     {
@@ -362,7 +362,7 @@
       "vcpu": 8,
       "memoryGiB": 32,
       "monthly": 139.24,
-      "category": "general",
+      "category": "shared",
       "arch": "x86"
     },
     {
@@ -402,7 +402,7 @@
       "vcpu": 8,
       "memoryGiB": 32,
       "monthly": 163.07,
-      "category": "general",
+      "category": "shared",
       "arch": "x86"
     },
     {
@@ -554,7 +554,7 @@
       "vcpu": 16,
       "memoryGiB": 64,
       "monthly": 279.97,
-      "category": "general",
+      "category": "shared",
       "arch": "x86"
     },
     {
@@ -586,7 +586,7 @@
       "vcpu": 16,
       "memoryGiB": 64,
       "monthly": 326.13,
-      "category": "general",
+      "category": "shared",
       "arch": "x86"
     },
     {
@@ -714,7 +714,7 @@
       "vcpu": 32,
       "memoryGiB": 128,
       "monthly": 565.15,
-      "category": "general",
+      "category": "shared",
       "arch": "x86"
     },
     {
@@ -746,7 +746,7 @@
       "vcpu": 32,
       "memoryGiB": 128,
       "monthly": 653.01,
-      "category": "general",
+      "category": "shared",
       "arch": "x86"
     },
     {
@@ -858,7 +858,7 @@
       "vcpu": 48,
       "memoryGiB": 256,
       "monthly": 1221.89,
-      "category": "general",
+      "category": "shared",
       "arch": "x86"
     },
     {
